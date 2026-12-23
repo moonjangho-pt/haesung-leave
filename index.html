@@ -126,6 +126,12 @@ a { color: inherit; }
   padding: 6px 11px; font-size: 12px; font-weight: 700; white-space: nowrap;
 }
 .chip.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+.zone-quick-row { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 5px; }
+.zone-quick-chip {
+  border: 1px solid var(--line); background: #fff; border-radius: 999px;
+  padding: 4px 8px; font-size: 11px; font-weight: 800; color: #374151; cursor: pointer; white-space: nowrap;
+}
+.zone-quick-chip.active { background: var(--blue); border-color: var(--blue); color: #fff; }
 .input {
   width: 100%; border: 1px solid var(--line); border-radius: 10px;
   padding: 9px 11px; font-size: 14px; background: #fff; outline: none;
@@ -524,7 +530,13 @@ textarea.input { resize: vertical; }
     <div class="two-col">
       <div>
         <label class="field-label" for="empZone">담당 구역</label>
-        <input class="input" id="empZone" list="zoneList" placeholder="예: 팽성B-1">
+        <input class="input" id="empZone" list="zoneList" placeholder="예: 팽성B-1 · 자유 입력 가능">
+        <div class="zone-quick-row" id="empZoneQuick">
+          <button type="button" class="zone-quick-chip" data-zonequick="팽성A구역">팽성A구역</button>
+          <button type="button" class="zone-quick-chip" data-zonequick="팽성B구역">팽성B구역</button>
+          <button type="button" class="zone-quick-chip" data-zonequick="팽성C구역">팽성C구역</button>
+          <button type="button" class="zone-quick-chip" data-zonequick="팽성D구역">팽성D구역</button>
+        </div>
       </div>
       <div>
         <label class="field-label" for="empVehicle">담당 차량</label>
@@ -563,6 +575,7 @@ const SB_KEY = "sb_publishable_khSSxhOQ3HsBpVgiQHZBDw_Q86xmrr0";
 const sb = window.supabase.createClient(SB_URL, SB_KEY);
 
 const JOB_ROLES = ["기사", "미화원", "포크레인", "기동반", "사무실", "기타"];
+const STANDARD_ZONES = ["팽성A구역", "팽성B구역", "팽성C구역", "팽성D구역"];
 const JOB_META = {
   "기사":   { key: "driver",  color: "#2563eb" },
   "미화원": { key: "cleaner", color: "#15803d" },
@@ -1276,10 +1289,16 @@ function renderRoster() {
     : `<div class="empty-note">조건에 맞는 사원이 없습니다.</div>`;
 }
 function buildDatalists() {
-  const zones = [...new Set([...baseZones, ...employees.map((e) => String(e.zone || "").trim())].filter(Boolean))];
+  const zones = [...new Set([...STANDARD_ZONES, ...baseZones, ...employees.map((e) => String(e.zone || "").trim())].filter(Boolean))];
   const vehicles = [...new Set([...baseVehicles, ...employees.map((e) => String(e.vehicle || "").trim())].filter(Boolean))];
   $("zoneList").innerHTML = zones.map((z) => `<option value="${escapeHtml(z)}"></option>`).join("");
   $("vehicleList").innerHTML = vehicles.map((v) => `<option value="${escapeHtml(v)}"></option>`).join("");
+}
+function renderEmpZoneQuick() {
+  const v = String($("empZone").value || "").trim();
+  document.querySelectorAll("#empZoneQuick [data-zonequick]").forEach((b) => {
+    b.classList.toggle("active", b.dataset.zonequick === v);
+  });
 }
 function openEmpModal(id) {
   editingEmpId = id || null;
@@ -1313,6 +1332,7 @@ function openEmpModal(id) {
     $("empMemo").value = "";
     $("empLeaveSummary").hidden = true;
   }
+  renderEmpZoneQuick();
   $("empModal").classList.add("open");
   setTimeout(() => { try { $("empName").focus(); } catch {} }, 60);
 }
@@ -1646,6 +1666,13 @@ function init() {
   $("empModalCancel").addEventListener("click", closeEmpModal);
   $("empModalSave").addEventListener("click", () => { void saveEmpModal(); });
   $("empModal").addEventListener("click", (e) => { if (e.target === $("empModal")) closeEmpModal(); });
+  $("empZoneQuick").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-zonequick]");
+    if (!b) return;
+    $("empZone").value = b.dataset.zonequick;
+    renderEmpZoneQuick();
+  });
+  $("empZone").addEventListener("input", renderEmpZoneQuick);
 
   switchTab("calendar");
   renderAll();
