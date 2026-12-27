@@ -338,6 +338,58 @@ textarea.input { resize: vertical; }
 </head>
 <body>
 
+<style>
+/* ===== v2 추가: 로그인 바 · 팀 보드 · 배지 ===== */
+.authbar{max-width:936px;margin:8px auto 0;padding:8px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:#0f172a;color:#fff;border-radius:12px}
+.auth-who{font-size:12.5px;font-weight:700;display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap}
+.auth-who .auth-sub{font-weight:600;color:#cbd5e1;font-size:11.5px}
+.auth-dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex:0 0 auto}
+.auth-dot.admin{background:#fbbf24}.auth-dot.staff{background:#34d399}.auth-dot.none{background:#64748b}
+.auth-actions{display:flex;gap:5px;flex-wrap:wrap}
+.authbar .mini-btn{background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.22);color:#fff}
+.authbar .mini-btn.danger{background:rgba(220,38,38,0.25);border-color:rgba(248,113,113,0.5);color:#fecaca}
+.team-board{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;-webkit-overflow-scrolling:touch}
+.team-chip{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:#fff;border-radius:12px;padding:6px 9px;font-size:11.5px;font-weight:800;color:#1f2937;cursor:pointer}
+.team-chip .tc-dot{width:9px;height:9px;border-radius:3px;background:var(--tc,#111827)}
+.team-chip .tc-count{color:#475569;font-weight:800}
+.team-chip .tc-leave{font-size:10px;font-weight:700;color:#b45309;background:#fef3c7;border-radius:999px;padding:1px 6px}
+.team-chip.active{background:#0f172a;border-color:#0f172a;color:#fff}
+.team-chip.active .tc-count{color:#e2e8f0}
+.team-chip.active .tc-leave{background:rgba(251,191,36,.25);color:#fde68a}
+.team-badge{display:inline-flex;align-items:center;border-radius:999px;padding:2px 8px;font-size:10.5px;font-weight:800;white-space:nowrap;border:1px solid transparent}
+.team-badge.tb-none{background:#f1f5f9;color:#6b7280;font-weight:700}
+.pin-badge{font-size:10.5px;font-weight:800;border-radius:999px;padding:2px 7px;white-space:nowrap}
+.pin-badge.on{background:#dcfce7;color:#166534}.pin-badge.off{background:#f1f5f9;color:#64748b}
+.sts-badge{display:inline-flex;align-items:center;border-radius:999px;padding:2px 7px;font-size:10.5px;font-weight:800;white-space:nowrap}
+.sts-work{background:#dcfce7;color:#166534}
+.sts-leave{background:#fef3c7;color:#92400e}
+.sts-out{background:#e5e7eb;color:#6b7280}
+.emp-no{font-size:11px;font-weight:800;color:#475569;background:#f1f5f9;border-radius:6px;padding:1px 5px;letter-spacing:.02em;white-space:nowrap}
+.emp-line2{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.emp-item.out{opacity:.62}
+.jb-lead{background:#fef3c7;color:#92400e}
+.jb-admin{background:#ede9fe;color:#5b21b6}
+.form-section-title{font-size:13px;font-weight:800;color:#111827;margin-top:6px;padding-top:9px;border-top:1px dashed var(--line);display:flex;align-items:center;gap:6px}
+.lock-tag{font-size:10px;font-weight:800;color:#b45309;background:#fef3c7;border-radius:999px;padding:1px 7px}
+.assign-list{display:flex;flex-direction:column;gap:4px;max-height:150px;overflow-y:auto}
+.assign-item{border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:11.5px;background:#fff}
+.assign-item.current{border-color:#86efac;background:#f0fdf4}
+.assign-dates{font-weight:800;color:#334155}
+.assign-body{color:#374151;margin-top:2px}
+.assign-memo{color:#6b7280}
+.pin-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.pin-state{font-size:12px;font-weight:800}
+.pin-state.on{color:#166534}.pin-state.off{color:#b45309}
+.gen-check{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:#374151}
+.seg{display:flex;gap:4px;background:#f1f5f9;border-radius:10px;padding:3px}
+.seg button{flex:1;border:none;background:transparent;border-radius:8px;padding:8px 6px;font-size:12px;font-weight:800;color:#475569}
+.seg button.active{background:#fff;color:#111827;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.hint-text{font-size:11px;font-weight:600;color:var(--muted)}
+.roster-hint{font-size:11.5px;color:#92400e;background:#fef3c7;border-radius:8px;padding:6px 9px;margin:8px 12px 0;font-weight:700}
+.modal-wide{max-width:600px}
+.alert-note{font-size:12px;font-weight:700;color:#92400e;background:#fef3c7;border-radius:8px;padding:7px 9px;line-height:1.45}
+</style>
+
 <header class="topbar no-print">
   <div>
     <h1>📋 해성환경 사원명부·휴가</h1>
@@ -352,6 +404,16 @@ textarea.input { resize: vertical; }
   <a href="https://moonjangho-pt.github.io/haesung-leave/" class="active">📋 사원명부·휴가</a>
   <a href="https://moonjangho-pt.github.io/haesung-standby/">🚨 기동반 대기조</a>
 </nav>
+
+<div class="authbar no-print" id="authBar">
+  <div class="auth-who" id="authWho">🔒 로그인 전 · 조회만 가능</div>
+  <div class="auth-actions">
+    <button type="button" class="mini-btn" id="authStaffBtn">👤 사원 로그인</button>
+    <button type="button" class="mini-btn" id="authAdminBtn">🔑 관리자 로그인</button>
+    <button type="button" class="mini-btn" id="authPinBtn" hidden>🔑 PIN 변경</button>
+    <button type="button" class="mini-btn danger" id="authLogoutBtn" hidden>로그아웃</button>
+  </div>
+</div>
 
 <nav class="tabs no-print" id="mainTabs" aria-label="사원명부·휴가 탭">
   <button type="button" class="tab active" data-tab="calendar">📅 월간 달력</button>
@@ -371,15 +433,17 @@ textarea.input { resize: vertical; }
         <button type="button" class="mini-btn" id="calNext" title="다음 달">▶</button>
         <button type="button" class="mini-btn" id="calToday">오늘</button>
       </div>
+      <div class="filters" id="calTeamFilters" style="padding-top:0;"></div>
       <div class="filters" id="calRoleFilters" style="padding-top:0;"></div>
       <div class="cal-summary" id="calSummary"></div>
       <div class="cal-legend">
         <span><span class="legend-dot" style="background:#2563eb"></span>기사</span>
         <span><span class="legend-dot" style="background:#15803d"></span>미화원</span>
         <span><span class="legend-dot" style="background:#c2410c"></span>포크레인</span>
-        <span><span class="legend-dot" style="background:#6d28d9"></span>기동반</span>
-        <span><span class="legend-dot" style="background:#475569"></span>사무실</span>
-        <span style="margin-left:auto;">배경 <span class="legend-dot" style="background:#dcfce7;margin-left:6px"></span>확정 <span class="legend-dot" style="background:#fef3c7;margin-left:6px"></span>신청 <span class="legend-dot" style="background:#fee2e2;margin-left:6px"></span>반려</span>
+        <span><span class="legend-dot" style="background:#b45309"></span>반장</span>
+        <span><span class="legend-dot" style="background:#475569"></span>사무원</span>
+        <span><span class="legend-dot" style="background:#7c3aed"></span>관리자</span>
+        <span style="margin-left:auto;">팀 배정 시 팀 색 · 배경 <span class="legend-dot" style="background:#dcfce7;margin-left:6px"></span>확정 <span class="legend-dot" style="background:#fef3c7;margin-left:6px"></span>신청 <span class="legend-dot" style="background:#fee2e2;margin-left:6px"></span>반려</span>
       </div>
       <div class="cal-weekdays">
         <div class="sun">일</div><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div class="sat">토</div>
@@ -409,13 +473,14 @@ textarea.input { resize: vertical; }
         <span class="pending-summary" id="leavePendingSummary"></span>
       </div>
       <div class="filters" id="leaveStatusFilters"></div>
+      <div class="filters" id="leaveTeamFilters"></div>
       <div class="filters" id="leaveRoleFilters"></div>
       <div class="filter-row">
         <button type="button" class="mini-btn" id="leaveMonthPrev" title="이전 달">◀</button>
         <input type="month" id="leaveMonthInput" title="월 선택">
         <button type="button" class="mini-btn" id="leaveMonthNext" title="다음 달">▶</button>
         <button type="button" class="mini-btn" id="leaveMonthAll">전체 기간</button>
-        <input class="input" id="leaveSearchInput" type="search" placeholder="이름·사유·대근자 검색">
+        <input class="input" id="leaveSearchInput" type="search" placeholder="이름·사번·사유·대근자 검색">
       </div>
       <div class="list-count" id="leaveListCount"></div>
       <div class="leave-list" id="leaveList"></div>
@@ -426,16 +491,24 @@ textarea.input { resize: vertical; }
   <!-- 탭 3: 사원명부·연차 -->
   <section id="tab-roster" class="tab-panel" hidden>
     <div class="card">
+      <div class="card-pad" style="padding-bottom:2px;">
+        <h2 class="section-title" style="margin-bottom:6px;">🏷️ 9개 팀 현황 <span class="hint-text">탭하면 아래 사원명부가 바로 필터됩니다</span></h2>
+        <div class="team-board" id="teamBoard"></div>
+      </div>
+    </div>
+    <div class="card">
       <div class="toolbar">
         <button type="button" class="btn primary" id="addEmployeeBtn">＋ 사원 추가</button>
         <button type="button" class="btn" id="exportEmpBtn">⬇ CSV 내보내기</button>
-        <label class="btn" style="cursor:pointer;">⬆ CSV 불러오기<input type="file" id="importEmpInput" accept=".csv,text/csv" hidden></label>
+        <label class="btn" style="cursor:pointer;" id="importEmpLabel">⬆ CSV 불러오기<input type="file" id="importEmpInput" accept=".csv,text/csv" hidden></label>
       </div>
       <div class="roster-stats" id="rosterStats"></div>
+      <div class="roster-hint" id="rosterAdminHint" hidden>🔒 사원 편집·신규 등록·PIN 발급은 <b>관리자 로그인</b> 후 할 수 있습니다. (지금은 조회·CSV 내보내기만 가능)</div>
+      <div class="filters" id="rosterStatusFilters"></div>
       <div class="filters" id="rosterRoleFilters"></div>
       <div class="filter-row">
         <select class="input" id="rosterZoneFilter" style="flex:0 1 170px;"><option value="전체">구역: 전체</option></select>
-        <input class="input" id="rosterSearchInput" type="search" placeholder="이름·연락처·구역·차량 검색">
+        <input class="input" id="rosterSearchInput" type="search" placeholder="이름·사번·전화·차량 검색">
       </div>
       <div class="list-count" id="rosterCount"></div>
       <div class="emp-list" id="empList"></div>
@@ -468,10 +541,10 @@ textarea.input { resize: vertical; }
       <button type="button" class="icon-btn" id="leaveModalClose" aria-label="닫기">✕</button>
     </div>
 
-    <div class="form-block">
+    <div class="form-block" id="leaveEmpPickWrap">
       <label class="field-label">사원 *</label>
       <div class="selected-emp" id="leaveEmpSelected">사원을 선택하세요</div>
-      <input class="input" id="leaveEmpSearch" type="search" placeholder="사원 이름·구역 검색">
+      <input class="input" id="leaveEmpSearch" type="search" placeholder="사원 이름·사번·팀 검색">
       <div class="emp-pick-list" id="leaveEmpPickList"></div>
     </div>
 
@@ -504,27 +577,40 @@ textarea.input { resize: vertical; }
   </div>
 </div>
 
-<!-- 사원 정보 수정/추가 모달 -->
+<!-- 사원 정보 수정/추가 모달 (관리자 전용) -->
 <div class="modal-backdrop" id="empModal">
-  <div class="modal" role="dialog" aria-modal="true">
+  <div class="modal modal-wide" role="dialog" aria-modal="true">
     <div class="modal-head">
       <h2 id="empModalTitle">사원 정보</h2>
       <button type="button" class="icon-btn" id="empModalClose" aria-label="닫기">✕</button>
     </div>
 
-    <div>
-      <label class="field-label" for="empName">이름 *</label>
-      <input class="input" id="empName" type="text" placeholder="예: 해성환경 홍길동">
+    <div class="form-section-title" style="border-top:none;margin-top:0;padding-top:0;">👤 기본 · 소속</div>
+
+    <div class="two-col">
+      <div><label class="field-label" for="empNo">사번</label><input class="input" id="empNo" type="text" placeholder="예: HS-086"></div>
+      <div><label class="field-label" for="empName">이름 *</label><input class="input" id="empName" type="text" placeholder="예: 해성환경 홍길동"></div>
     </div>
 
     <div class="two-col">
       <div>
-        <label class="field-label" for="empRole">직무</label>
+        <label class="field-label" for="empTeam">팀 (9개)</label>
+        <select class="input" id="empTeam"></select>
+      </div>
+      <div>
+        <label class="field-label" for="empRole">역할</label>
         <select class="input" id="empRole"></select>
       </div>
+    </div>
+
+    <div class="two-col">
       <div>
         <label class="field-label" for="empPhone">연락처</label>
         <input class="input" id="empPhone" type="tel" inputmode="tel" placeholder="010-0000-0000">
+      </div>
+      <div>
+        <label class="field-label" for="empStatus">재직상태</label>
+        <select class="input" id="empStatus"></select>
       </div>
     </div>
 
@@ -551,15 +637,113 @@ textarea.input { resize: vertical; }
     </div>
 
     <div>
-      <label class="field-label" for="empMemo">메모</label>
+      <label class="field-label" for="empMemo">공개 메모</label>
       <input class="input" id="empMemo" type="text" placeholder="메모 (선택)">
     </div>
 
     <div class="emp-leave-summary" id="empLeaveSummary" hidden></div>
 
+    <div class="form-section-title">🔒 신상명세 <span class="lock-tag">관리자 전용 · 비공개 테이블</span></div>
+    <div class="two-col">
+      <div><label class="field-label" for="privBirth">생년월일</label><input class="input" id="privBirth" type="date"></div>
+      <div><label class="field-label" for="privResign">퇴사일</label><input class="input" id="privResign" type="date"></div>
+    </div>
+    <div class="two-col">
+      <div><label class="field-label" for="privEmerg">비상연락처</label><input class="input" id="privEmerg" type="tel" placeholder="010-0000-0000"></div>
+      <div><label class="field-label" for="privRelation">비상연락처 관계</label><input class="input" id="privRelation" type="text" placeholder="배우자 / 자녀 / 부모"></div>
+    </div>
+    <div><label class="field-label" for="privAddress">주소</label><input class="input" id="privAddress" type="text" placeholder="주소"></div>
+    <div><label class="field-label" for="privLicense">자격증 · 면허</label><input class="input" id="privLicense" type="text" placeholder="예: 1종 대형, 지게차"></div>
+    <div><label class="field-label" for="privNote">인사 메모</label><textarea class="input" id="privNote" rows="2" placeholder="인사 관련 메모 (관리자만 확인)"></textarea></div>
+
+    <div class="form-section-title">🗂️ 배치 · 차량 이력</div>
+    <div id="empAssignList" class="assign-list"></div>
+    <label class="gen-check" id="empAssignOptWrap"><input type="checkbox" id="empAssignOpt" checked> 이번 팀·구역·차량·역할 변경을 새 이력으로 남기기</label>
+
+    <div class="form-section-title">🔑 간편 PIN (사원 로그인)</div>
+    <div class="pin-row">
+      <span id="empPinState" class="pin-state">—</span>
+      <input class="input" id="empPinInput" type="password" inputmode="numeric" maxlength="6" placeholder="4~6자리" style="max-width:150px">
+      <button type="button" class="mini-btn ok" id="empPinSetBtn">PIN 발급/재설정</button>
+    </div>
+    <div class="modal-note">PIN은 해시로만 저장되어 관리자도 실제 값을 볼 수 없습니다. 재설정하면 그 사원의 기존 로그인 세션은 모두 해제됩니다.</div>
+
     <div class="modal-actions">
       <button type="button" class="btn" id="empModalCancel">닫기</button>
       <button type="button" class="btn primary" id="empModalSave">저장</button>
+    </div>
+  </div>
+</div>
+
+<!-- 로그인 모달 -->
+<div class="modal-backdrop" id="authModal">
+  <div class="modal" style="max-width:440px" role="dialog" aria-modal="true">
+    <div class="modal-head">
+      <h2 id="authModalTitle">로그인</h2>
+      <button type="button" class="icon-btn" id="authModalClose" aria-label="닫기">✕</button>
+    </div>
+    <div class="seg" id="authModeSeg">
+      <button type="button" data-mode="staff" class="active">👤 사원 (사번+PIN)</button>
+      <button type="button" data-mode="admin">🔑 관리자 (이메일)</button>
+    </div>
+
+    <div id="authStaffPane" style="display:flex;flex-direction:column;gap:8px;">
+      <div>
+        <label class="field-label" for="authEmpNo">사번</label>
+        <input class="input" id="authEmpNo" type="text" autocomplete="username" placeholder="예: HS-002">
+      </div>
+      <div>
+        <label class="field-label" for="authPin">간편 PIN (4~6자리 숫자)</label>
+        <input class="input" id="authPin" type="password" inputmode="numeric" maxlength="6" autocomplete="current-password" placeholder="••••">
+      </div>
+      <div class="modal-note">사번과 PIN은 관리자에게 받으세요. PIN을 5회 잘못 입력하면 10분간 잠깁니다.</div>
+      <div class="modal-actions">
+        <button type="button" class="btn primary" id="authStaffSubmit">사원 로그인</button>
+      </div>
+    </div>
+
+    <div id="authAdminPane" style="display:none;flex-direction:column;gap:8px;">
+      <div>
+        <label class="field-label" for="authEmail">관리자 이메일</label>
+        <input class="input" id="authEmail" type="email" autocomplete="username" placeholder="admin@example.com">
+      </div>
+      <div>
+        <label class="field-label" for="authPw">비밀번호</label>
+        <input class="input" id="authPw" type="password" autocomplete="current-password" placeholder="••••••••">
+      </div>
+      <div class="modal-note">관리자 계정은 Supabase Auth에 등록된 이메일·비밀번호입니다. (사원명부·휴가·기동반 앱에서 로그인 상태가 함께 유지됩니다)</div>
+      <div class="modal-actions">
+        <button type="button" class="btn primary" id="authAdminSubmit">관리자 로그인</button>
+      </div>
+    </div>
+
+    <div class="alert-note" id="authModalNote" hidden></div>
+  </div>
+</div>
+
+<!-- 내 PIN 변경 모달 (사원) -->
+<div class="modal-backdrop" id="pinModal">
+  <div class="modal" style="max-width:420px" role="dialog" aria-modal="true">
+    <div class="modal-head">
+      <h2>🔑 내 간편 PIN 변경</h2>
+      <button type="button" class="icon-btn" id="pinModalClose" aria-label="닫기">✕</button>
+    </div>
+    <div>
+      <label class="field-label" for="pinOld">현재 PIN</label>
+      <input class="input" id="pinOld" type="password" inputmode="numeric" maxlength="6" autocomplete="current-password">
+    </div>
+    <div>
+      <label class="field-label" for="pinNew">새 PIN (4~6자리 숫자)</label>
+      <input class="input" id="pinNew" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password">
+    </div>
+    <div>
+      <label class="field-label" for="pinNew2">새 PIN 확인</label>
+      <input class="input" id="pinNew2" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password">
+    </div>
+    <div class="alert-note" id="pinModalNote" hidden></div>
+    <div class="modal-actions">
+      <button type="button" class="btn" id="pinModalCancel">닫기</button>
+      <button type="button" class="btn primary" id="pinModalSave">PIN 변경</button>
     </div>
   </div>
 </div>
@@ -575,28 +759,39 @@ const SB_URL = "https://ctvyeajurxshydtytwrt.supabase.co";
 const SB_KEY = "sb_publishable_khSSxhOQ3HsBpVgiQHZBDw_Q86xmrr0";
 const sb = window.supabase.createClient(SB_URL, SB_KEY);
 
-const JOB_ROLES = ["기사", "미화원", "포크레인", "기동반", "사무실", "기타"];
+const JOB_ROLES = ["기사", "미화원", "포크레인", "반장", "사무원", "관리자", "기타"];
+const EMP_STATUSES = ["재직", "휴직", "퇴사"];
 const STANDARD_ZONES = ["팽성A구역", "팽성B구역", "팽성C구역", "팽성D구역"];
 const JOB_META = {
   "기사":   { key: "driver",  color: "#2563eb" },
   "미화원": { key: "cleaner", color: "#15803d" },
   "포크레인": { key: "fork",  color: "#c2410c" },
-  "기동반": { key: "mobile",  color: "#6d28d9" },
-  "사무실": { key: "office",  color: "#475569" },
+  "반장":   { key: "lead",    color: "#b45309" },
+  "사무원": { key: "office",  color: "#475569" },
+  "관리자": { key: "admin",   color: "#7c3aed" },
   "기타":   { key: "etc",     color: "#0f766e" },
   "":       { key: "none",    color: "#9ca3af" }
 };
+const TEAM_SHORT = { living: "생활", food: "음식물", recycle: "재활용", bulky: "대형", transfer: "적환장", street: "가로", mobile: "기동반", office: "사무실", transport: "운반" };
 const LEAVE_TYPES = ["연차", "오전반차", "오후반차", "병가", "경조", "대체휴무", "기타"];
 const HALF_TYPES = ["오전반차", "오후반차"];
 const ANNUAL_TYPES = ["연차", "오전반차", "오후반차"];
 const STATUSES = ["신청", "확정", "반려"];
 const ROLE_FILTERS = ["전체", ...JOB_ROLES, "미지정"];
+const LS_STAFF = "hs_staff_session";
 
 let employees = [];   // haesung_contacts 전체 (휴지통 포함)
 let leaves = [];      // haesung_leaves 전체 (휴지통 포함)
+let teams = [];       // haesung_teams (9개)
 let baseZones = [];
 let baseVehicles = [];
 let loaded = false;
+
+// 로그인 상태
+let staffSession = null;   // {token, employee_id, emp_no, name, team_id, ...}
+let adminUser = null;      // Supabase Auth user (관리자)
+let pinStatus = {};        // 관리자: employee_id -> {has_pin, pin_set_at, locked_until}
+let authMode = "staff";
 
 let activeTab = "calendar";
 const NOW0 = new Date();
@@ -604,18 +799,23 @@ let calYear = NOW0.getFullYear();
 let calMonth = NOW0.getMonth();
 let selectedDate = ymd(NOW0);
 let calRoleFilter = "전체";
+let calTeamFilter = "전체";
 
 let leaveStatusFilter = "전체";
 let leaveRoleFilter = "전체";
+let leaveTeamFilter = "전체";
 let leaveMonth = ymd(NOW0).slice(0, 7);
 let leaveSearch = "";
 
+let rosterTeamFilter = "전체";
+let rosterStatusFilter = "전체";
 let rosterRoleFilter = "전체";
 let rosterZoneFilter = "전체";
 let rosterSearch = "";
 
 let editingLeaveId = null;
 let editingEmpId = null;
+let editingEmpAssignments = [];
 let modalEmpId = null;   // 휴가 모달: 선택된 사원 id
 let modalSubId = "";     // 휴가 모달: 선택된 대근자 사원 id
 
@@ -667,6 +867,22 @@ function jobBadgeHtml(role) {
   const r = normalizeRole(role);
   return `<span class="job-badge jb-${roleKey(r)}">${escapeHtml(r || "미지정")}</span>`;
 }
+function empStatus(e) {
+  const s = String((e && e.employment_status) || "").trim();
+  return EMP_STATUSES.includes(s) ? s : "재직";
+}
+function statusBadgeHtml(st) {
+  const cls = st === "퇴사" ? "sts-out" : st === "휴직" ? "sts-leave" : "sts-work";
+  return `<span class="sts-badge ${cls}">${escapeHtml(st)}</span>`;
+}
+function teamById(id) { return teams.find((t) => t.id === id) || null; }
+function teamOfEmp(e) { return e && e.team_id ? teamById(e.team_id) : null; }
+function teamShort(t) { return t ? (TEAM_SHORT[t.code] || String(t.name || "").replace(/팀$/, "")) : "미지정"; }
+function teamBadgeHtml(e) {
+  const t = teamOfEmp(e);
+  if (!t) return `<span class="team-badge tb-none">팀 미지정</span>`;
+  return `<span class="team-badge" style="background:${t.color}1A;color:${t.color};border-color:${t.color}55">${escapeHtml(t.name)}</span>`;
+}
 function statusClass(status) {
   return status === "확정" ? "confirmed" : status === "반려" ? "rejected" : "pending";
 }
@@ -675,6 +891,8 @@ function dateStamp() {
   return `${d.getFullYear()}${pad2(d.getMonth() + 1)}${pad2(d.getDate())}`;
 }
 function getWorkerName() {
+  if (isAdmin()) return (adminUser.email || "관리자") + " (관리자)";
+  if (isStaff()) return shortName(staffSession.name);
   try {
     const n = (localStorage.getItem("hs_worker_name") || "").trim();
     return n || "관리자";
@@ -686,7 +904,7 @@ function toast(msg) {
   t.textContent = msg;
   t.classList.add("show");
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => t.classList.remove("show"), 2300);
+  toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
 }
 function setSync(text, kind) {
   const el = $("syncState");
@@ -730,6 +948,189 @@ function downloadText(filename, text) {
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 }
 
+// ===== 로그인 (사원 세션 · 관리자 Supabase Auth) =====
+function isAdmin() { return !!adminUser; }
+function isStaff() { return !!staffSession && !adminUser; }
+function staffToken() { return isStaff() ? staffSession.token : null; }
+function adminLabel() { return adminUser ? (adminUser.email || "관리자") : ""; }
+function loadStaffSession() {
+  try {
+    const j = JSON.parse(localStorage.getItem(LS_STAFF) || "null");
+    if (j && j.token && j.employee_id) return j;
+  } catch (e) { /* ignore */ }
+  return null;
+}
+function saveStaffSession(s) {
+  staffSession = s || null;
+  try {
+    if (staffSession) localStorage.setItem(LS_STAFF, JSON.stringify(staffSession));
+    else localStorage.removeItem(LS_STAFF);
+  } catch (e) { /* ignore */ }
+}
+function authNote(msg) {
+  const el = $("authModalNote");
+  el.textContent = msg || "";
+  el.hidden = !msg;
+}
+function setAuthMode(m) {
+  authMode = m === "admin" ? "admin" : "staff";
+  document.querySelectorAll("#authModeSeg button").forEach((b) => b.classList.toggle("active", b.dataset.mode === authMode));
+  $("authStaffPane").style.display = authMode === "staff" ? "flex" : "none";
+  $("authAdminPane").style.display = authMode === "admin" ? "flex" : "none";
+  $("authModalTitle").textContent = authMode === "admin" ? "🔑 관리자 로그인" : "👤 사원 로그인";
+}
+function openAuthModal(mode, note) {
+  setAuthMode(mode || "staff");
+  authNote(note || "");
+  $("authModal").classList.add("open");
+  setTimeout(() => {
+    try { (authMode === "admin" ? $("authEmail") : $("authEmpNo")).focus(); } catch (e) { /* ignore */ }
+  }, 80);
+}
+function closeAuthModal() { $("authModal").classList.remove("open"); authNote(""); }
+function promptAuth(mode, note) { openAuthModal(mode, note); }
+
+function renderAuthBar() {
+  const who = $("authWho");
+  if (isAdmin()) {
+    who.innerHTML = `<span class="auth-dot admin"></span>🔑 <b>관리자</b> <span class="auth-sub">${escapeHtml(adminLabel())}</span>`;
+    $("authStaffBtn").hidden = true; $("authAdminBtn").hidden = true;
+    $("authPinBtn").hidden = true; $("authLogoutBtn").hidden = false;
+  } else if (isStaff()) {
+    const e = empById(staffSession.employee_id);
+    const t = teamOfEmp(e) || teamById(staffSession.team_id);
+    who.innerHTML = `<span class="auth-dot staff"></span>👤 <b>${escapeHtml(shortName(e ? e.name : staffSession.name))}</b> <span class="auth-sub">(${escapeHtml(staffSession.emp_no || "")})${t ? ` · <span style="color:${t.color};font-weight:800">${escapeHtml(t.name)}</span>` : ""}</span>`;
+    $("authStaffBtn").hidden = true; $("authAdminBtn").hidden = true;
+    $("authPinBtn").hidden = false; $("authLogoutBtn").hidden = false;
+  } else {
+    who.innerHTML = `<span class="auth-dot none"></span>🔒 로그인 전 · 조회만 가능`;
+    $("authStaffBtn").hidden = false; $("authAdminBtn").hidden = false;
+    $("authPinBtn").hidden = true; $("authLogoutBtn").hidden = true;
+  }
+  $("rosterAdminHint").hidden = isAdmin();
+}
+async function refreshAdminData() {
+  if (!isAdmin()) { pinStatus = {}; return; }
+  try {
+    const { data, error } = await sb.rpc("haesung_admin_pin_status");
+    if (error) { console.warn("pin_status", error); return; }
+    const map = {};
+    (Array.isArray(data) ? data : []).forEach((r) => { map[r.employee_id] = r; });
+    pinStatus = map;
+  } catch (err) { console.warn(err); }
+}
+function refreshStaffProfileLocal() {
+  if (!staffSession) return;
+  const e = empById(staffSession.employee_id);
+  if (!e) return;
+  staffSession.name = e.name;
+  staffSession.team_id = e.team_id || null;
+  staffSession.job_role = e.job_role || "";
+  const t = teamOfEmp(e);
+  staffSession.team_name = t ? t.name : null;
+  staffSession.team_color = t ? t.color : null;
+  saveStaffSession(staffSession);
+}
+async function initAuth() {
+  staffSession = loadStaffSession();
+  try {
+    const { data } = await sb.auth.getSession();
+    adminUser = (data && data.session && data.session.user) || null;
+  } catch (e) { adminUser = null; }
+  if (adminUser) {
+    const { data: okAdmin, error: aErr } = await sb.rpc("haesung_is_admin");
+    if (aErr || okAdmin !== true) {
+      try { await sb.auth.signOut(); } catch (e) { /* ignore */ }
+      adminUser = null;
+    }
+  }
+  if (staffSession) {
+    try {
+      const { data, error } = await sb.rpc("haesung_staff_whoami", { p_token: staffSession.token });
+      if (error || !data || !data.ok) saveStaffSession(null);
+      else { const s = { ...data }; delete s.ok; saveStaffSession({ ...staffSession, ...s }); }
+    } catch (e) { /* 네트워크 오류 시 기존 세션 유지 */ }
+  }
+  if (isAdmin()) await refreshAdminData();
+  renderAuthBar();
+}
+async function submitStaffLogin() {
+  const empNo = $("authEmpNo").value.trim();
+  const pin = $("authPin").value.trim();
+  if (!empNo) { authNote("사번을 입력해 주세요."); return; }
+  if (!/^\d{4,6}$/.test(pin)) { authNote("PIN은 4~6자리 숫자입니다."); return; }
+  const btn = $("authStaffSubmit"); btn.disabled = true;
+  try {
+    const { data, error } = await sb.rpc("haesung_staff_login", { p_emp_no: empNo, p_pin: pin });
+    if (error) { authNote("로그인하지 못했습니다: " + error.message); return; }
+    if (!data || !data.ok) { authNote((data && data.error) || "사번 또는 PIN이 올바르지 않습니다."); return; }
+    if (adminUser) { try { await sb.auth.signOut(); } catch (e) { /* ignore */ } adminUser = null; pinStatus = {}; }
+    const s = { ...data }; delete s.ok;
+    saveStaffSession(s);
+    $("authPin").value = "";
+    closeAuthModal();
+    toast(`${shortName(s.name)} 님 (${s.emp_no}) 로그인 ✓`);
+    refreshStaffProfileLocal();
+    renderAll();
+  } finally { btn.disabled = false; }
+}
+async function submitAdminLogin() {
+  const email = $("authEmail").value.trim();
+  const pw = $("authPw").value;
+  if (!email || !pw) { authNote("이메일과 비밀번호를 입력해 주세요."); return; }
+  const btn = $("authAdminSubmit"); btn.disabled = true;
+  try {
+    const { data, error } = await sb.auth.signInWithPassword({ email, password: pw });
+    if (error || !data || !data.user) { authNote("이메일 또는 비밀번호가 올바르지 않습니다."); return; }
+    const { data: okAdmin, error: aErr } = await sb.rpc("haesung_is_admin");
+    if (aErr || okAdmin !== true) {
+      try { await sb.auth.signOut(); } catch (e) { /* ignore */ }
+      authNote("이 계정은 관리자(haesung_admins)로 등록되어 있지 않습니다. Supabase 콘솔에서 관리자 등록을 먼저 해 주세요.");
+      return;
+    }
+    if (staffSession) saveStaffSession(null);
+    adminUser = data.user;
+    $("authPw").value = "";
+    closeAuthModal();
+    await refreshAdminData();
+    renderAll();
+    toast("관리자로 로그인했습니다 ✓");
+  } finally { btn.disabled = false; }
+}
+async function logoutAuth() {
+  if (adminUser) { try { await sb.auth.signOut(); } catch (e) { /* ignore */ } adminUser = null; pinStatus = {}; }
+  if (staffSession) {
+    const t = staffSession.token;
+    saveStaffSession(null);
+    try { await sb.rpc("haesung_staff_logout", { p_token: t }); } catch (e) { /* ignore */ }
+  }
+  renderAll();
+  toast("로그아웃했습니다");
+}
+function openPinModal() {
+  if (!isStaff()) { promptAuth("staff", "사원 로그인 후 PIN을 변경할 수 있습니다."); return; }
+  ["pinOld", "pinNew", "pinNew2"].forEach((k) => { $(k).value = ""; });
+  $("pinModalNote").hidden = true;
+  $("pinModal").classList.add("open");
+  setTimeout(() => { try { $("pinOld").focus(); } catch (e) { /* ignore */ } }, 80);
+}
+function closePinModal() { $("pinModal").classList.remove("open"); }
+async function savePinChange() {
+  const oldP = $("pinOld").value.trim(), np = $("pinNew").value.trim(), np2 = $("pinNew2").value.trim();
+  const note = (m) => { $("pinModalNote").textContent = m; $("pinModalNote").hidden = !m; };
+  if (!/^\d{4,6}$/.test(np)) { note("새 PIN은 4~6자리 숫자여야 합니다."); return; }
+  if (np !== np2) { note("새 PIN 확인이 일치하지 않습니다."); return; }
+  if (!/^\d{4,6}$/.test(oldP)) { note("현재 PIN을 입력해 주세요."); return; }
+  const btn = $("pinModalSave"); btn.disabled = true;
+  try {
+    const { data, error } = await sb.rpc("haesung_staff_change_pin", { p_token: staffSession.token, p_old_pin: oldP, p_new_pin: np });
+    if (error) { note("PIN을 바꾸지 못했습니다: " + error.message); return; }
+    if (!data || !data.ok) { note((data && data.error) || "PIN을 바꾸지 못했습니다."); return; }
+    closePinModal();
+    toast("PIN을 변경했습니다 ✓");
+  } finally { btn.disabled = false; }
+}
+
 // ===== 데이터 조회 도우미 =====
 function activeEmployees() { return employees.filter((e) => !e.deleted_at); }
 function activeLeaves() { return leaves.filter((l) => !l.deleted_at); }
@@ -745,6 +1146,17 @@ function matchesRole(l, filter) {
   if (filter === "전체") return true;
   const r = roleOfLeave(l);
   return filter === "미지정" ? !r : r === filter;
+}
+function matchesTeamEmp(e, filter) {
+  if (filter === "전체") return true;
+  if (filter === "__none__") return !e.team_id;
+  return e.team_id === filter;
+}
+function matchesTeamLeave(l, filter) {
+  if (filter === "전체") return true;
+  const e = empById(l.employee_id);
+  const tid = e ? e.team_id : null;
+  return filter === "__none__" ? !tid : tid === filter;
 }
 function leaveInMonth(l, ym) {
   if (!ym || ym === "all") return true;
@@ -769,15 +1181,19 @@ function leaveStatsFor(empId) {
 // ===== Supabase 로드 · 실시간 =====
 async function fetchAll() {
   try {
-    const [cRes, lRes] = await Promise.all([
+    const [cRes, lRes, tRes] = await Promise.all([
       sb.from("haesung_contacts").select("*").order("sort_order", { ascending: true }),
-      sb.from("haesung_leaves").select("*").order("leave_date", { ascending: true })
+      sb.from("haesung_leaves").select("*").order("leave_date", { ascending: true }),
+      sb.from("haesung_teams").select("*").order("sort_order", { ascending: true })
     ]);
     if (cRes.error) throw cRes.error;
     if (lRes.error) throw lRes.error;
+    if (tRes.error) throw tRes.error;
     employees = Array.isArray(cRes.data) ? cRes.data : [];
     leaves = Array.isArray(lRes.data) ? lRes.data : [];
+    teams = Array.isArray(tRes.data) ? tRes.data : [];
     loaded = true;
+    refreshStaffProfileLocal();
     setSync("✓ 동기화됨", "ok");
     renderAll();
   } catch (err) {
@@ -816,13 +1232,16 @@ async function runUpdate(table, patch, id) {
 // ===== 전체 렌더 =====
 function renderAll() {
   const act = activeLeaves();
+  const actE = activeEmployees();
+  const working = actE.filter((e) => empStatus(e) === "재직").length;
   const pend = act.filter((l) => l.status === "신청").length;
-  $("topSub").textContent = `사원 ${activeEmployees().length}명 · 휴가 ${act.length}건 · 신청 대기 ${pend}건`;
+  $("topSub").textContent = `사원 ${actE.length}명(재직 ${working}) · 팀 ${teams.length}개 · 휴가 ${act.length}건 · 신청 대기 ${pend}건`;
   $("pendingBadge").hidden = pend === 0;
   $("pendingBadge").textContent = String(pend);
   const trashN = leaves.filter((l) => l.deleted_at).length + employees.filter((e) => e.deleted_at).length;
   $("trashBadge").hidden = trashN === 0;
   $("trashBadge").textContent = String(trashN);
+  renderAuthBar();
   renderCalendar();
   renderDayPanel();
   renderLeaveList();
@@ -850,18 +1269,30 @@ function renderChips(el, options, current, onPick) {
     onPick(b.dataset.val);
   };
 }
+function teamFilterOptions() {
+  return [{ v: "전체", l: "팀 전체" }, ...teams.map((t) => ({ v: t.id, l: t.name })), { v: "__none__", l: "팀 미지정" }];
+}
 
 // ===== 탭 1: 월간 달력 =====
 function calChipHtml(l) {
-  const role = roleOfLeave(l);
+  const e = empById(l.employee_id);
+  const role = e ? normalizeRole(e.job_role) : "";
+  const tm = teamOfEmp(e);
+  const color = tm ? tm.color : roleColor(role);
+  const label = tm ? teamShort(tm) : (role || "미지정");
   const sc = statusClass(l.status);
   const nm = nameOfLeave(l);
-  return `<div class="cal-chip st-${sc}" style="border-left-color:${roleColor(role)}" title="${escapeHtml(nm)} · ${escapeHtml(role || "미지정")} · ${escapeHtml(l.leave_type)} · ${escapeHtml(l.status)}">
-    <span class="cal-chip-job" style="color:${roleColor(role)}">${escapeHtml(role || "미지정")}</span>
+  return `<div class="cal-chip st-${sc}" style="border-left-color:${color}" title="${escapeHtml(nm)} · ${escapeHtml(tm ? tm.name : "팀 미지정")} · ${escapeHtml(role || "역할 미지정")} · ${escapeHtml(l.leave_type)} · ${escapeHtml(l.status)}">
+    <span class="cal-chip-job" style="color:${color}">${escapeHtml(label)}</span>
     <span class="cal-chip-name">${escapeHtml(nm)}</span>
   </div>`;
 }
 function renderCalendar() {
+  renderChips($("calTeamFilters"), teamFilterOptions(), calTeamFilter, (v) => {
+    calTeamFilter = v;
+    renderCalendar();
+    renderDayPanel();
+  });
   renderChips($("calRoleFilters"), ROLE_FILTERS, calRoleFilter, (v) => {
     calRoleFilter = v;
     renderCalendar();
@@ -869,19 +1300,22 @@ function renderCalendar() {
   });
   $("calTitle").textContent = `${calYear}년 ${calMonth + 1}월`;
   const ym = `${calYear}-${pad2(calMonth + 1)}`;
-  const monthLeaves = activeLeaves().filter((l) => leaveInMonth(l, ym) && matchesRole(l, calRoleFilter));
+  const monthLeaves = activeLeaves().filter((l) => leaveInMonth(l, ym) && matchesRole(l, calRoleFilter) && matchesTeamLeave(l, calTeamFilter));
   const c = { confirmed: 0, pending: 0, rejected: 0 };
   monthLeaves.forEach((l) => {
     if (l.status === "확정") c.confirmed++;
     else if (l.status === "반려") c.rejected++;
     else c.pending++;
   });
-  $("calSummary").textContent = `이 달 휴가 ${monthLeaves.length}건 · 확정 ${c.confirmed} · 신청 ${c.pending} · 반려 ${c.rejected}${calRoleFilter !== "전체" ? ` · ${calRoleFilter} 필터` : ""}`;
+  const fbits = [];
+  if (calTeamFilter !== "전체") fbits.push(calTeamFilter === "__none__" ? "팀 미지정" : (teamById(calTeamFilter) ? teamById(calTeamFilter).name : "팀"));
+  if (calRoleFilter !== "전체") fbits.push(calRoleFilter);
+  $("calSummary").textContent = `이 달 휴가 ${monthLeaves.length}건 · 확정 ${c.confirmed} · 신청 ${c.pending} · 반려 ${c.rejected}${fbits.length ? ` · ${fbits.join(" / ")} 필터` : ""}`;
 
   const firstDow = new Date(calYear, calMonth, 1).getDay();
   const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
   const today = ymd(new Date());
-  const calLeaves = activeLeaves().filter((l) => matchesRole(l, calRoleFilter));
+  const calLeaves = activeLeaves().filter((l) => matchesRole(l, calRoleFilter) && matchesTeamLeave(l, calTeamFilter));
   let html = "";
   for (let i = 0; i < firstDow; i++) html += `<div class="cal-cell empty"></div>`;
   for (let d = 1; d <= daysInMonth; d++) {
@@ -909,7 +1343,7 @@ function renderDayPanel() {
   const d = parseYmd(selectedDate);
   $("dayTitle").textContent = `${d.getMonth() + 1}월 ${d.getDate()}일 (${weekdayKo(d)})${selectedDate === ymd(new Date()) ? " · 오늘" : ""}`;
   const list = activeLeaves()
-    .filter((l) => l.leave_date <= selectedDate && (l.end_date || l.leave_date) >= selectedDate && matchesRole(l, calRoleFilter))
+    .filter((l) => l.leave_date <= selectedDate && (l.end_date || l.leave_date) >= selectedDate && matchesRole(l, calRoleFilter) && matchesTeamLeave(l, calTeamFilter))
     .sort((a, b) => String(a.created_at).localeCompare(String(b.created_at)));
   const cc = list.filter((l) => l.status === "확정").length;
   const pp = list.filter((l) => l.status === "신청").length;
@@ -920,8 +1354,37 @@ function renderDayPanel() {
 }
 
 // ===== 휴가 카드 =====
+function leaveActionsHtml(l) {
+  const id = escapeHtml(l.id);
+  if (isAdmin()) {
+    return `<div class="li-actions">
+      <button type="button" class="mini-btn ok${l.status === "확정" ? " active-state" : ""}" data-lapprove="${id}">✓ 확정</button>
+      <button type="button" class="mini-btn warn${l.status === "반려" ? " active-state" : ""}" data-lreject="${id}">↩ 반려</button>
+      <button type="button" class="mini-btn" data-ledit="${id}">✏ 수정</button>
+      <button type="button" class="mini-btn danger" data-ldel="${id}">🗑 취소</button>
+    </div>`;
+  }
+  if (isStaff()) {
+    if (l.employee_id === staffSession.employee_id && l.status === "신청") {
+      return `<div class="li-actions"><button type="button" class="mini-btn danger" data-ldel="${id}">🗑 신청 취소</button></div>`;
+    }
+    if (l.employee_id === staffSession.employee_id) {
+      return `<div class="li-actions"><span class="muted" style="font-size:11.5px;color:var(--muted);">${l.status === "확정" ? "승인된 휴가입니다 · 변경은 관리자에게" : "반려된 휴가입니다"}</span></div>`;
+    }
+    return "";
+  }
+  // 비로그인: 버튼은 보이되 누르면 로그인 안내
+  return `<div class="li-actions">
+    <button type="button" class="mini-btn ok${l.status === "확정" ? " active-state" : ""}" data-lapprove="${id}">🔒 ✓ 확정</button>
+    <button type="button" class="mini-btn warn${l.status === "반려" ? " active-state" : ""}" data-lreject="${id}">🔒 ↩ 반려</button>
+    <button type="button" class="mini-btn" data-ledit="${id}">🔒 ✏ 수정</button>
+    <button type="button" class="mini-btn danger" data-ldel="${id}">🔒 🗑 취소</button>
+  </div>`;
+}
 function leaveItemHtml(l) {
-  const role = roleOfLeave(l);
+  const e = empById(l.employee_id);
+  const role = e ? normalizeRole(e.job_role) : "";
+  const tm = teamOfEmp(e);
   const nm = nameOfLeave(l);
   const sc = statusClass(l.status);
   const period = l.end_date && l.end_date !== l.leave_date ? `${fmtDate(l.leave_date)} ~ ${fmtDate(l.end_date)}` : fmtDate(l.leave_date);
@@ -931,6 +1394,7 @@ function leaveItemHtml(l) {
   meta.push(`신청 ${fmtDateTime(l.created_at)}`);
   return `<div class="leave-item stb-${sc}">
     <div class="li-row1">
+      ${tm ? teamBadgeHtml(e) : ""}
       ${jobBadgeHtml(role)}
       <span class="li-name">${escapeHtml(nm)}</span>
       <span class="type-tag">${escapeHtml(l.leave_type)}</span>
@@ -939,12 +1403,7 @@ function leaveItemHtml(l) {
     </div>
     <div class="li-row2">${period}${l.reason ? ` · ${escapeHtml(l.reason)}` : ""}</div>
     <div class="li-meta">${meta.join(" · ")}</div>
-    <div class="li-actions">
-      <button type="button" class="mini-btn ok${l.status === "확정" ? " active-state" : ""}" data-lapprove="${escapeHtml(l.id)}">✓ 확정</button>
-      <button type="button" class="mini-btn warn${l.status === "반려" ? " active-state" : ""}" data-lreject="${escapeHtml(l.id)}">↩ 반려</button>
-      <button type="button" class="mini-btn" data-ledit="${escapeHtml(l.id)}">✏ 수정</button>
-      <button type="button" class="mini-btn danger" data-ldel="${escapeHtml(l.id)}">🗑 취소</button>
-    </div>
+    ${leaveActionsHtml(l)}
   </div>`;
 }
 
@@ -954,10 +1413,11 @@ function currentFilteredLeaves() {
   return activeLeaves().filter((l) => {
     if (leaveStatusFilter !== "전체" && l.status !== leaveStatusFilter) return false;
     if (!matchesRole(l, leaveRoleFilter)) return false;
+    if (!matchesTeamLeave(l, leaveTeamFilter)) return false;
     if (!leaveInMonth(l, leaveMonth)) return false;
     if (q) {
       const emp = empById(l.employee_id);
-      const hay = [nameOfLeave(l), emp ? emp.name : "", l.employee_name || "", l.reason || "", l.substitute_name || "", l.leave_type].join(" ").toLowerCase();
+      const hay = [nameOfLeave(l), emp ? emp.name : "", emp ? (emp.emp_no || "") : "", l.employee_name || "", l.reason || "", l.substitute_name || "", l.leave_type].join(" ").toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
@@ -969,6 +1429,7 @@ function renderLeaveList() {
   act.forEach((l) => { if (counts[l.status] != null) counts[l.status]++; });
   const statusOpts = ["전체", ...STATUSES].map((s) => ({ v: s, l: `${s} ${counts[s] ?? 0}` }));
   renderChips($("leaveStatusFilters"), statusOpts, leaveStatusFilter, (v) => { leaveStatusFilter = v; renderLeaveList(); });
+  renderChips($("leaveTeamFilters"), teamFilterOptions(), leaveTeamFilter, (v) => { leaveTeamFilter = v; renderLeaveList(); });
   renderChips($("leaveRoleFilters"), ROLE_FILTERS, leaveRoleFilter, (v) => { leaveRoleFilter = v; renderLeaveList(); });
 
   if (leaveMonth !== "all") $("leaveMonthInput").value = leaveMonth;
@@ -980,7 +1441,8 @@ function renderLeaveList() {
 
   const list = currentFilteredLeaves();
   const monthLabel = leaveMonth === "all" ? "전체 기간" : `${leaveMonth.slice(0, 4)}년 ${Number(leaveMonth.slice(5, 7))}월`;
-  $("leaveListCount").textContent = `${monthLabel} · ${list.length}건` + (leaveStatusFilter !== "전체" ? ` · ${leaveStatusFilter}` : "") + (leaveRoleFilter !== "전체" ? ` · ${leaveRoleFilter}` : "");
+  const tLabel = leaveTeamFilter === "전체" ? "" : (leaveTeamFilter === "__none__" ? " · 팀 미지정" : " · " + (teamById(leaveTeamFilter) ? teamById(leaveTeamFilter).name : ""));
+  $("leaveListCount").textContent = `${monthLabel} · ${list.length}건` + (leaveStatusFilter !== "전체" ? ` · ${leaveStatusFilter}` : "") + (leaveRoleFilter !== "전체" ? ` · ${leaveRoleFilter}` : "") + tLabel;
   $("leaveList").innerHTML = list.length
     ? list.map((l) => leaveItemHtml(l)).join("")
     : `<div class="empty-note">조건에 맞는 휴가가 없습니다. ＋ 휴가 등록으로 새로 신청하세요.</div>`;
@@ -990,12 +1452,16 @@ function renderPrintArea(list) {
   const label = leaveMonth === "all" ? "전체 기간" : `${leaveMonth.slice(0, 4)}년 ${Number(leaveMonth.slice(5, 7))}월`;
   const bits = [];
   if (leaveStatusFilter !== "전체") bits.push(`상태: ${leaveStatusFilter}`);
-  if (leaveRoleFilter !== "전체") bits.push(`직무: ${leaveRoleFilter}`);
+  if (leaveTeamFilter !== "전체") bits.push(`팀: ${leaveTeamFilter === "__none__" ? "미지정" : (teamById(leaveTeamFilter) ? teamById(leaveTeamFilter).name : "")}`);
+  if (leaveRoleFilter !== "전체") bits.push(`역할: ${leaveRoleFilter}`);
   const rows = list.map((l, i) => {
+    const e = empById(l.employee_id);
     const role = roleOfLeave(l) || "미지정";
+    const tm = teamOfEmp(e);
     return `<tr>
       <td style="text-align:center;">${i + 1}</td>
       <td>${escapeHtml(nameOfLeave(l))}</td>
+      <td>${escapeHtml(tm ? tm.name : "-")}</td>
       <td>${escapeHtml(role)}</td>
       <td>${escapeHtml(l.leave_type)}</td>
       <td>${escapeHtml(l.leave_date)}</td>
@@ -1013,11 +1479,11 @@ function renderPrintArea(list) {
     </div>
     <table class="print-table">
       <thead><tr>
-        <th style="width:32px;">연번</th><th style="width:70px;">성명</th><th style="width:50px;">직무</th>
-        <th style="width:50px;">종류</th><th style="width:70px;">시작일</th><th style="width:70px;">종료일</th>
-        <th style="width:34px;">일수</th><th style="width:40px;">상태</th><th style="width:62px;">대근자</th><th>사유</th>
+        <th style="width:28px;">연번</th><th style="width:62px;">성명</th><th style="width:64px;">팀</th><th style="width:44px;">역할</th>
+        <th style="width:44px;">종류</th><th style="width:64px;">시작일</th><th style="width:64px;">종료일</th>
+        <th style="width:30px;">일수</th><th style="width:34px;">상태</th><th style="width:54px;">대근자</th><th>사유</th>
       </tr></thead>
-      <tbody>${rows || `<tr><td colspan="10" style="text-align:center;padding:18px;">해당하는 휴가가 없습니다.</td></tr>`}</tbody>
+      <tbody>${rows || `<tr><td colspan="11" style="text-align:center;padding:18px;">해당하는 휴가가 없습니다.</td></tr>`}</tbody>
     </table>
     <div class="print-footer">출력일: ${escapeHtml(fmtDateTime(new Date().toISOString()))}</div>`;
 }
@@ -1029,36 +1495,47 @@ function shiftLeaveMonth(delta) {
   renderLeaveList();
 }
 
-// ===== 휴가 상태 변경 · 삭제 =====
+// ===== 휴가 상태 변경 · 삭제 (권한 RPC) =====
 async function setLeaveStatus(id, status) {
+  if (!isAdmin()) { promptAuth("admin", "휴가 확정·반려는 관리자 로그인이 필요합니다."); return; }
   const l = leaves.find((x) => x.id === id);
   if (!l || l.status === status) return;
-  const now = new Date().toISOString();
-  const patch = { status, updated_at: now };
-  if (status === "확정" || status === "반려") {
-    patch.approved_by = getWorkerName();
-    patch.approved_at = now;
-  }
-  if (await runUpdate("haesung_leaves", patch, id)) {
-    await fetchAll();
-    toast(status === "확정" ? "확정했습니다 ✓" : "반려했습니다");
-  }
+  const { data, error } = await sb.rpc("haesung_admin_decide_leave", { p_leave_id: id, p_status: status, p_approved_by: null });
+  if (error) { toast("처리 실패: " + error.message); return; }
+  if (data && data.ok === false) { toast(data.error || "처리하지 못했습니다"); return; }
+  await fetchAll();
+  toast(status === "확정" ? "확정했습니다 ✓" : status === "반려" ? "반려했습니다" : "상태를 되돌렸습니다");
 }
 async function softDeleteLeave(id) {
-  if (!confirm("이 휴가를 휴지통으로 이동할까요?\n🗑️ 휴지통 탭에서 복구할 수 있습니다.")) return;
-  const now = new Date().toISOString();
-  if (await runUpdate("haesung_leaves", { deleted_at: now, updated_at: now }, id)) {
-    await fetchAll();
-    toast("휴지통으로 이동했습니다");
+  const l = leaves.find((x) => x.id === id);
+  if (!l) return;
+  if (!isAdmin() && !isStaff()) {
+    promptAuth("staff", "휴가 취소는 로그인 후 가능합니다. 사원은 본인의 '신청' 상태 휴가만 취소할 수 있습니다.");
+    return;
   }
+  if (isStaff()) {
+    if (l.employee_id !== staffSession.employee_id) { toast("본인의 휴가만 취소할 수 있습니다"); return; }
+    if (l.status !== "신청") { toast("아직 승인되지 않은 '신청' 상태의 휴가만 취소할 수 있습니다"); return; }
+  }
+  const ok = confirm(isAdmin()
+    ? "이 휴가를 휴지통으로 이동할까요?\n🗑️ 휴지통 탭에서 복구할 수 있습니다."
+    : "이 휴가 신청을 취소할까요?\n🗑️ 취소한 신청은 관리자가 휴지통에서 복구할 수 있습니다.");
+  if (!ok) return;
+  const { data, error } = await sb.rpc("haesung_cancel_leave", { p_token: isStaff() ? staffSession.token : null, p_leave_id: id });
+  if (error) { toast("취소 실패: " + error.message); return; }
+  if (data && data.ok === false) { toast(data.error || "취소하지 못했습니다"); return; }
+  await fetchAll();
+  toast(isAdmin() ? "휴지통으로 이동했습니다" : "휴가 신청을 취소했습니다");
 }
 async function restoreLeave(id) {
+  if (!isAdmin()) { promptAuth("admin", "휴지통 복구는 관리자 로그인이 필요합니다."); return; }
   if (await runUpdate("haesung_leaves", { deleted_at: null, updated_at: new Date().toISOString() }, id)) {
     await fetchAll();
     toast("휴가를 복구했습니다");
   }
 }
 async function purgeLeave(id) {
+  if (!isAdmin()) { promptAuth("admin", "영구 삭제는 관리자 로그인이 필요합니다."); return; }
   if (!confirm("이 휴가를 DB에서 영구 삭제할까요? 되돌릴 수 없습니다.")) return;
   const { error } = await sb.from("haesung_leaves").delete().eq("id", id);
   if (error) { toast("영구 삭제 실패: " + error.message); return; }
@@ -1071,7 +1548,8 @@ function renderLeaveEmpSelected() {
   const box = $("leaveEmpSelected");
   const emp = empById(modalEmpId);
   if (emp) {
-    box.innerHTML = `${jobBadgeHtml(normalizeRole(emp.job_role))} <span>${escapeHtml(shortName(emp.name))}</span>${emp.zone ? `<span style="font-weight:600;color:#64748b;font-size:11px;">· ${escapeHtml(emp.zone)}</span>` : ""}`;
+    const tm = teamOfEmp(emp);
+    box.innerHTML = `${tm ? teamBadgeHtml(emp) : ""} ${jobBadgeHtml(normalizeRole(emp.job_role))} <span>${escapeHtml(shortName(emp.name))}</span><span style="font-weight:600;color:#64748b;font-size:11px;">${escapeHtml(emp.emp_no || "")}${emp.zone ? " · " + escapeHtml(emp.zone) : ""}</span>`;
   } else {
     box.textContent = "아래 목록에서 사원을 선택하세요";
   }
@@ -1080,14 +1558,14 @@ function renderLeaveEmpPickList(q) {
   const norm = String(q || "").trim().toLowerCase();
   const list = activeEmployees().filter((e) => {
     if (!norm) return true;
-    return [e.name, shortName(e.name), e.zone || "", e.job_role || "", e.phone || ""].join(" ").toLowerCase().includes(norm);
+    return [e.name, shortName(e.name), e.emp_no || "", e.zone || "", e.job_role || "", e.phone || "", teamOfEmp(e) ? teamOfEmp(e).name : ""].join(" ").toLowerCase().includes(norm);
   }).sort((a, b) => (Number(a.sort_order) || 0) - (Number(b.sort_order) || 0) || String(a.name).localeCompare(String(b.name), "ko"));
   const box = $("leaveEmpPickList");
   box.innerHTML = list.length ? list.map((e) => `
     <button type="button" class="emp-pick${e.id === modalEmpId ? " selected" : ""}" data-pick="${escapeHtml(e.id)}">
       ${jobBadgeHtml(normalizeRole(e.job_role))}
       <span class="pk-name">${escapeHtml(shortName(e.name))}</span>
-      <span class="pk-meta">${escapeHtml([e.zone, e.vehicle].filter(Boolean).join(" · "))}</span>
+      <span class="pk-meta">${escapeHtml([e.emp_no, e.zone, e.vehicle].filter(Boolean).join(" · "))}</span>
     </button>`).join("") : `<div class="empty-note" style="padding:12px;">검색 결과가 없습니다.</div>`;
 }
 function renderSubSelect() {
@@ -1096,7 +1574,7 @@ function renderSubSelect() {
   const list = activeEmployees().slice().sort((a, b) => (Number(a.sort_order) || 0) - (Number(b.sort_order) || 0) || String(a.name).localeCompare(String(b.name), "ko"));
   list.forEach((e) => {
     if (e.id === modalEmpId) return;
-    opts.push(`<option value="${escapeHtml(e.id)}">${escapeHtml(shortName(e.name))}${e.job_role ? ` (${escapeHtml(e.job_role)})` : ""}</option>`);
+    opts.push(`<option value="${escapeHtml(e.id)}">${escapeHtml(shortName(e.name))}${e.emp_no ? ` (${escapeHtml(e.emp_no)})` : ""}</option>`);
   });
   if (modalSubId && !list.some((e) => e.id === modalSubId)) {
     const se = empById(modalSubId);
@@ -1124,6 +1602,12 @@ function recalcLeaveDays() {
   }
 }
 function openLeaveModal(opts = {}) {
+  if (!isAdmin() && !isStaff()) {
+    promptAuth("staff", "휴가 신청은 로그인 후 가능합니다. 사원은 사번+PIN, 관리자는 이메일 로그인. (조회는 누구나 가능)");
+    return;
+  }
+  const staffMode = isStaff();
+  if (opts.editId && staffMode) { toast("휴가 수정은 관리자만 할 수 있습니다"); return; }
   editingLeaveId = opts.editId || null;
   modalEmpId = null;
   modalSubId = "";
@@ -1132,12 +1616,21 @@ function openLeaveModal(opts = {}) {
   $("leaveType").innerHTML = LEAVE_TYPES.map((t) => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join("");
   $("leaveStatus").innerHTML = STATUSES.map((t) => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join("");
   $("leaveStatus").value = "신청";
-  $("leaveModalNote").textContent = "종류를 고르면 차감 일수가 자동 계산됩니다 (오전·오후반차 0.5일, 그 외 시작~종료일 수). 일수는 직접 고칠 수도 있습니다.";
+  $("leaveStatus").disabled = staffMode;
+  $("leaveEmpPickWrap").style.display = staffMode ? "none" : "flex";
+
+  if (staffMode) {
+    $("leaveModalTitle").textContent = "📝 내 휴가 신청";
+    $("leaveModalNote").textContent = "사원 로그인: 본인 휴가를 '신청' 상태로 등록합니다. 승인·반려는 관리자가 합니다.";
+    modalEmpId = staffSession.employee_id;
+  } else {
+    $("leaveModalNote").textContent = "관리자 로그인: 모든 사원의 휴가를 등록·수정할 수 있고 상태도 바로 정할 수 있습니다. 종류를 고르면 차감 일수가 자동 계산됩니다.";
+  }
 
   if (editingLeaveId) {
     const l = leaves.find((x) => x.id === editingLeaveId);
     if (!l) return;
-    $("leaveModalTitle").textContent = "휴가 수정";
+    $("leaveModalTitle").textContent = "휴가 수정 (관리자)";
     modalEmpId = l.employee_id || null;
     modalSubId = l.substitute_id || "";
     $("leaveStart").value = l.leave_date || "";
@@ -1147,13 +1640,13 @@ function openLeaveModal(opts = {}) {
     $("leaveReason").value = l.reason || "";
     $("leaveStatus").value = STATUSES.includes(l.status) ? l.status : "신청";
   } else {
-    $("leaveModalTitle").textContent = "휴가 등록";
+    if (!staffMode) $("leaveModalTitle").textContent = "휴가 등록 (관리자)";
     const d = opts.date || ymd(new Date());
     $("leaveStart").value = d;
     $("leaveEnd").value = d;
     $("leaveType").value = "연차";
     $("leaveDays").value = 1;
-    if (opts.employeeId) modalEmpId = opts.employeeId;
+    if (opts.employeeId && !staffMode) modalEmpId = opts.employeeId;
     if (opts.type) $("leaveType").value = opts.type;
   }
 
@@ -1161,13 +1654,16 @@ function openLeaveModal(opts = {}) {
   renderLeaveEmpPickList("");
   renderSubSelect();
   $("leaveModal").classList.add("open");
-  setTimeout(() => { try { $("leaveEmpSearch").focus(); } catch {} }, 60);
+  setTimeout(() => {
+    try { (staffMode ? $("leaveReason") : $("leaveEmpSearch")).focus(); } catch (e) { /* ignore */ }
+  }, 60);
 }
 function closeLeaveModal() {
   $("leaveModal").classList.remove("open");
   editingLeaveId = null;
 }
 async function saveLeaveModal() {
+  const staffMode = isStaff();
   const wasEdit = !!editingLeaveId;
   const emp = empById(modalEmpId);
   if (!emp) { toast("사원을 선택하세요"); $("leaveEmpSearch").focus(); return; }
@@ -1178,45 +1674,56 @@ async function saveLeaveModal() {
   const type = $("leaveType").value;
   let days = parseFloat($("leaveDays").value);
   if (!Number.isFinite(days) || days <= 0) days = HALF_TYPES.includes(type) ? 0.5 : diffDaysInclusive(start, end);
-  const status = $("leaveStatus").value;
+  const reason = $("leaveReason").value.trim();
   const subId = modalSubId || "";
   const subEmp = subId ? empById(subId) : null;
   const anySubLeave = subId ? leaves.find((x) => x.substitute_id === subId) : null;
   const subName = subId ? ((subEmp && subEmp.name) || (anySubLeave && anySubLeave.substitute_name) || null) : null;
-  const now = new Date().toISOString();
-  const payload = {
-    employee_id: emp.id,
-    employee_name: emp.name,
-    leave_date: start,
-    end_date: end,
-    leave_type: type,
-    days,
-    reason: $("leaveReason").value.trim(),
-    status,
-    substitute_id: subId || null,
-    substitute_name: subName,
-    updated_at: now
-  };
-  if (status === "확정" || status === "반려") {
-    const prev = wasEdit ? leaves.find((x) => x.id === editingLeaveId) : null;
-    if (!prev || !prev.approved_at || prev.status !== status) {
-      payload.approved_by = getWorkerName();
-      payload.approved_at = now;
-    }
-  }
+
   $("leaveModalSave").disabled = true;
   try {
-    let error;
     if (wasEdit) {
-      ({ error } = await sb.from("haesung_leaves").update(payload).eq("id", editingLeaveId));
-    } else {
-      const id = "lv_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6);
-      ({ error } = await sb.from("haesung_leaves").insert({ id, ...payload, created_at: now }));
+      // 수정은 관리자만 (openLeaveModal에서 차단)
+      const now = new Date().toISOString();
+      const status = $("leaveStatus").value;
+      const payload = {
+        employee_id: emp.id, employee_name: emp.name, leave_date: start, end_date: end,
+        leave_type: type, days, reason, status,
+        substitute_id: subId || null, substitute_name: subName, updated_at: now
+      };
+      if (status === "확정" || status === "반려") {
+        const prev = leaves.find((x) => x.id === editingLeaveId);
+        if (!prev || !prev.approved_at || prev.status !== status) {
+          payload.approved_by = getWorkerName();
+          payload.approved_at = now;
+        }
+      }
+      const { error } = await sb.from("haesung_leaves").update(payload).eq("id", editingLeaveId);
+      if (error) { toast("저장 실패: " + error.message); return; }
+      closeLeaveModal();
+      await fetchAll();
+      toast("휴가를 수정했습니다 ✓");
+      return;
     }
+    // 신규 등록: 권한 RPC (사원은 본인·'신청' 강제, 관리자는 전체 가능)
+    const payload = {
+      p_token: staffMode ? staffSession.token : null,
+      p_employee_id: staffMode ? staffSession.employee_id : emp.id,
+      p_leave_date: start,
+      p_end_date: end,
+      p_leave_type: type,
+      p_days: days,
+      p_reason: reason,
+      p_substitute_id: subId || null,
+      p_substitute_name: subName,
+      p_status: staffMode ? "신청" : ($("leaveStatus").value || "신청")
+    };
+    const { data, error } = await sb.rpc("haesung_request_leave", payload);
     if (error) { toast("저장 실패: " + error.message); return; }
+    if (data && data.ok === false) { toast(data.error || "등록하지 못했습니다"); return; }
     closeLeaveModal();
     await fetchAll();
-    toast(wasEdit ? "휴가를 수정했습니다 ✓" : "휴가를 등록했습니다 ✓");
+    toast(staffMode ? "휴가 신청을 등록했습니다 ✓ (승인은 관리자가 합니다)" : "휴가를 등록했습니다 ✓");
   } catch (err) {
     console.warn(err);
     toast("저장 중 오류가 발생했습니다");
@@ -1226,37 +1733,88 @@ async function saveLeaveModal() {
 }
 
 // ===== 탭 3: 사원명부·연차 =====
+function teamBoardHtml() {
+  const act = activeEmployees();
+  const ym = `${calYear}-${pad2(calMonth + 1)}`;
+  const today = ymd(new Date());
+  const sum = (teamVal) => {
+    const emps = act.filter((e) => teamVal === "전체" ? true : (teamVal === "__none__" ? !e.team_id : e.team_id === teamVal));
+    const work = emps.filter((e) => empStatus(e) === "재직").length;
+    const leaveTm = new Set(), leaveTd = new Set();
+    for (const l of activeLeaves()) {
+      if (l.status === "반려") continue;
+      const e = empById(l.employee_id);
+      if (!e) continue;
+      const match = teamVal === "전체" ? true : (teamVal === "__none__" ? !e.team_id : e.team_id === teamVal);
+      if (!match) continue;
+      const ed = l.end_date || l.leave_date;
+      if (leaveInMonth(l, ym)) leaveTm.add(e.id);
+      if (l.leave_date <= today && today <= ed) leaveTd.add(e.id);
+    }
+    return { work, leaveMonth: leaveTm.size, leaveToday: leaveTd.size };
+  };
+  const items = [{ v: "전체", name: "전체", color: "#111827" }, ...teams.map((t) => ({ v: t.id, name: t.name, color: t.color })), { v: "__none__", name: "미지정", color: "#9ca3af" }];
+  return items.map((it) => {
+    const s = sum(it.v);
+    return `<button type="button" class="team-chip${rosterTeamFilter === it.v ? " active" : ""}" style="--tc:${it.color}" data-team="${escapeHtml(it.v)}" title="${escapeHtml(it.name)} · 재직 ${s.work}명 · 오늘 휴가 ${s.leaveToday}명 · ${ym} 휴가 ${s.leaveMonth}명">
+      <span class="tc-dot"></span><span class="tc-name">${escapeHtml(it.name)}</span>
+      <span class="tc-count">${s.work}명</span>
+      <span class="tc-leave">오늘 ${s.leaveToday} · 이달 ${s.leaveMonth}</span>
+    </button>`;
+  }).join("");
+}
 function empItemHtml(e) {
   const role = normalizeRole(e.job_role);
+  const tm = teamOfEmp(e);
   const st = leaveStatsFor(e.id);
   const total = Number(e.annual_leave_total != null ? e.annual_leave_total : 15);
   const remain = total - st.used;
+  const stat = empStatus(e);
+  const ps = isAdmin() ? pinStatus[e.id] : null;
   const bits = [];
   if (e.zone) bits.push(`구역 ${escapeHtml(e.zone)}`);
   if (e.vehicle) bits.push(`차량 ${escapeHtml(e.vehicle)}`);
   if (e.hire_date) bits.push(`입사 ${escapeHtml(e.hire_date)}`);
-  return `<div class="emp-item">
+  return `<div class="emp-item${stat === "퇴사" ? " out" : ""}">
     <div class="emp-main">
       <div class="emp-line1">
-        ${jobBadgeHtml(role)}
+        <span class="emp-no">${escapeHtml(e.emp_no || "사번 없음")}</span>
         <span class="emp-name">${escapeHtml(shortName(e.name))}</span>
+        ${statusBadgeHtml(stat)}
         ${e.phone ? `<a class="emp-phone" href="tel:${escapeHtml(String(e.phone).replace(/[^0-9+]/g, ""))}">${escapeHtml(e.phone)}</a>` : ""}
       </div>
-      ${bits.length ? `<div class="emp-meta">${bits.join(" · ")}</div>` : `<div class="emp-meta">구역·차량·입사일 미입력</div>`}
+      <div class="emp-line2">
+        ${tm ? teamBadgeHtml(e) : `<span class="team-badge tb-none">팀 미지정</span>`}
+        ${jobBadgeHtml(role)}
+        ${isAdmin() ? (ps && ps.has_pin ? `<span class="pin-badge on">🔑 PIN 설정됨${ps.locked_until && new Date(ps.locked_until) > new Date() ? " · 잠김" : ""}</span>` : `<span class="pin-badge off">🔑 PIN 미설정</span>`) : ""}
+      </div>
+      <div class="emp-meta">${bits.length ? bits.join(" · ") : "구역·차량·입사일 미입력"}</div>
       <div class="emp-leave">
         <span class="ls">사용 <b>${fmtNum(st.used)}</b></span>
         <span class="ls${st.pending ? " pending" : ""}">대기 <b>${fmtNum(st.pending)}</b></span>
         <span class="ls remain${remain < 0 ? " over" : ""}">잔여 <b>${fmtNum(remain)}</b> / ${fmtNum(total)}일</span>
       </div>
     </div>
-    <div class="emp-actions">
+    ${isAdmin() ? `<div class="emp-actions">
       <button type="button" class="mini-btn" data-eedit="${escapeHtml(e.id)}">✏ 편집</button>
       <button type="button" class="mini-btn danger" data-edel="${escapeHtml(e.id)}">🗑 삭제</button>
-    </div>
+    </div>` : ""}
   </div>`;
 }
 function renderRoster() {
+  // 팀 현황 보드
+  const board = $("teamBoard");
+  board.innerHTML = teamBoardHtml();
+  board.onclick = (ev) => {
+    const b = ev.target.closest(".team-chip[data-team]");
+    if (!b) return;
+    rosterTeamFilter = b.dataset.team;
+    renderRoster();
+  };
+
+  renderChips($("rosterStatusFilters"), ["전체", ...EMP_STATUSES], rosterStatusFilter, (v) => { rosterStatusFilter = v; renderRoster(); });
   renderChips($("rosterRoleFilters"), ROLE_FILTERS, rosterRoleFilter, (v) => { rosterRoleFilter = v; renderRoster(); });
+
   const act = activeEmployees();
   const zones = [...new Set(act.map((e) => String(e.zone || "").trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b, "ko"));
   const zSel = $("rosterZoneFilter");
@@ -1266,11 +1824,15 @@ function renderRoster() {
   zSel.value = rosterZoneFilter;
   if (zSel.value !== rosterZoneFilter) { rosterZoneFilter = "전체"; zSel.value = "전체"; }
 
-  const withRole = act.filter((e) => normalizeRole(e.job_role)).length;
-  $("rosterStats").innerHTML = `전체 <b>${act.length}</b>명 · 직무 지정 <b>${withRole}</b>명 · 미지정 <b>${act.length - withRole}</b>명`;
+  const cnt = (fn) => act.filter(fn).length;
+  const withTeam = cnt((e) => !!e.team_id);
+  $("rosterStats").innerHTML = `전체 <b>${act.length}</b>명 · 재직 <b>${cnt((e) => empStatus(e) === "재직")}</b> · 휴직 <b>${cnt((e) => empStatus(e) === "휴직")}</b> · 퇴사 <b>${cnt((e) => empStatus(e) === "퇴사")}</b> · 팀 지정 <b>${withTeam}</b> · 미지정 <b>${act.length - withTeam}</b>`;
+  $("rosterAdminHint").hidden = isAdmin();
 
   const q = rosterSearch.trim().toLowerCase();
   const list = act.filter((e) => {
+    if (!matchesTeamEmp(e, rosterTeamFilter)) return false;
+    if (rosterStatusFilter !== "전체" && empStatus(e) !== rosterStatusFilter) return false;
     const r = normalizeRole(e.job_role);
     if (rosterRoleFilter === "미지정") { if (r) return false; }
     else if (rosterRoleFilter !== "전체") { if (r !== rosterRoleFilter) return false; }
@@ -1278,13 +1840,15 @@ function renderRoster() {
     if (rosterZoneFilter === "__none__") { if (z) return false; }
     else if (rosterZoneFilter !== "전체") { if (z !== rosterZoneFilter) return false; }
     if (q) {
-      const hay = [e.name, shortName(e.name), e.phone || "", z, e.vehicle || "", e.memo || "", r].join(" ").toLowerCase();
+      const tm = teamOfEmp(e);
+      const hay = [e.name, shortName(e.name), e.emp_no || "", e.phone || "", z, e.vehicle || "", e.memo || "", r, tm ? tm.name : ""].join(" ").toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
   }).sort((a, b) => (Number(a.sort_order) || 0) - (Number(b.sort_order) || 0) || String(a.name).localeCompare(String(b.name), "ko"));
 
-  $("rosterCount").textContent = `표시 ${list.length}명 / 전체 ${act.length}명 · 사용 연차는 확정 기준(연차·반차 합계)`;
+  const tf = rosterTeamFilter === "전체" ? "" : ` · 팀 ${rosterTeamFilter === "__none__" ? "미지정" : (teamById(rosterTeamFilter) ? teamById(rosterTeamFilter).name : "")}`;
+  $("rosterCount").textContent = `표시 ${list.length}명 / 전체 ${act.length}명${tf} · 사용 연차는 확정 기준(연차·반차 합계)`;
   $("empList").innerHTML = list.length
     ? list.map((e) => empItemHtml(e)).join("")
     : `<div class="empty-note">조건에 맞는 사원이 없습니다.</div>`;
@@ -1301,82 +1865,194 @@ function renderEmpZoneQuick() {
     b.classList.toggle("active", b.dataset.zonequick === v);
   });
 }
+function fillTeamSelect(sel, current) {
+  sel.innerHTML = `<option value="">— 팀 미지정 —</option>` + teams.map((t) => `<option value="${escapeHtml(t.id)}">${escapeHtml(t.name)}</option>`).join("");
+  sel.value = current || "";
+  if (sel.value !== (current || "")) sel.value = "";
+}
+function nextEmpNo() {
+  let max = 0;
+  for (const e of employees) {
+    const m = /^HS-(\d+)$/i.exec(String(e.emp_no || "").trim());
+    if (m) max = Math.max(max, Number(m[1]));
+  }
+  return "HS-" + String(max + 1).padStart(3, "0");
+}
+function renderEmpAssignList() {
+  const box = $("empAssignList");
+  if (!editingEmpAssignments.length) { box.innerHTML = `<div class="empty-note" style="padding:10px;">아직 배치 이력이 없습니다.</div>`; return; }
+  box.innerHTML = editingEmpAssignments.map((a) => {
+    const t = teamById(a.team_id);
+    const bits = [t ? t.name : "팀 미지정", a.job_role || null, a.zone || null, a.vehicle || null].filter(Boolean);
+    return `<div class="assign-item${a.is_current ? " current" : ""}">
+      <div class="assign-dates">${escapeHtml(a.start_date || "")} ~ ${a.end_date ? escapeHtml(a.end_date) : (a.is_current ? "현재" : "—")}${a.is_current ? " · 현재" : ""}</div>
+      <div class="assign-body">${escapeHtml(bits.join(" · "))}${a.memo ? ` <span class="assign-memo">(${escapeHtml(a.memo)})</span>` : ""}</div>
+    </div>`;
+  }).join("");
+}
+async function loadEmpPrivateAndAssignments(id) {
+  try {
+    const [pRes, aRes] = await Promise.all([
+      sb.from("haesung_employee_private").select("*").eq("employee_id", id).maybeSingle(),
+      sb.from("haesung_assignments").select("*").eq("employee_id", id).order("start_date", { ascending: false }).order("created_at", { ascending: false })
+    ]);
+    if (pRes.error) console.warn("private load", pRes.error);
+    if (aRes.error) console.warn("assign load", aRes.error);
+    if (editingEmpId !== id) return;
+    const p = pRes.data || null;
+    if (p) {
+      $("privBirth").value = p.birth_date || "";
+      $("privResign").value = p.resign_date || "";
+      $("privEmerg").value = p.emergency_contact || "";
+      $("privRelation").value = p.emergency_relation || "";
+      $("privAddress").value = p.address || "";
+      $("privLicense").value = p.license_info || "";
+      $("privNote").value = p.hr_note || "";
+    }
+    editingEmpAssignments = Array.isArray(aRes.data) ? aRes.data : [];
+    renderEmpAssignList();
+  } catch (err) { console.warn(err); }
+}
 function openEmpModal(id) {
+  if (!isAdmin()) { promptAuth("admin", "사원 편집·신규 등록·신상명세·PIN 발급은 관리자 로그인이 필요합니다."); return; }
   editingEmpId = id || null;
+  editingEmpAssignments = [];
   buildDatalists();
   $("empRole").innerHTML = `<option value="">미지정</option>` + JOB_ROLES.map((r) => `<option value="${escapeHtml(r)}">${escapeHtml(r)}</option>`).join("");
+  $("empStatus").innerHTML = EMP_STATUSES.map((s) => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join("");
+  ["privBirth", "privResign", "privEmerg", "privRelation", "privAddress", "privLicense", "privNote", "empPinInput"].forEach((k) => { $(k).value = ""; });
+  $("empPinState").textContent = "—"; $("empPinState").className = "pin-state";
+  $("empPinSetBtn").disabled = true;
+  $("empAssignList").innerHTML = `<div class="empty-note" style="padding:10px;">배치 이력이 없습니다.</div>`;
+  $("empAssignOptWrap").hidden = true;
+  $("empAssignOpt").checked = true;
+
   if (editingEmpId) {
     const e = employees.find((x) => x.id === editingEmpId);
     if (!e) return;
-    $("empModalTitle").textContent = "사원 정보 수정";
+    $("empModalTitle").textContent = "사원 정보 수정 — " + shortName(e.name);
+    $("empNo").value = e.emp_no || "";
     $("empName").value = e.name || "";
+    fillTeamSelect($("empTeam"), e.team_id || "");
     $("empRole").value = normalizeRole(e.job_role);
+    $("empStatus").value = empStatus(e);
     $("empZone").value = e.zone || "";
     $("empVehicle").value = e.vehicle || "";
     $("empHireDate").value = e.hire_date || "";
     $("empAnnual").value = e.annual_leave_total != null ? e.annual_leave_total : 15;
     $("empPhone").value = e.phone || "";
     $("empMemo").value = e.memo || "";
+    $("empAssignOptWrap").hidden = false;
     const st = leaveStatsFor(e.id);
     const total = Number(e.annual_leave_total != null ? e.annual_leave_total : 15);
     $("empLeaveSummary").hidden = false;
     $("empLeaveSummary").innerHTML = `연차 현황: 확정 사용 <b>${fmtNum(st.used)}일</b> · 신청 대기 <b>${fmtNum(st.pending)}일</b> · 잔여 <b>${fmtNum(total - st.used)}일</b> / 총 ${fmtNum(total)}일`;
+    const ps = pinStatus[e.id];
+    $("empPinSetBtn").disabled = false;
+    if (ps && ps.has_pin) {
+      $("empPinState").textContent = "PIN 설정됨" + (ps.locked_until && new Date(ps.locked_until) > new Date() ? " · 잠김" : "") + (ps.pin_set_at ? " (" + fmtDateTime(ps.pin_set_at) + ")" : "");
+      $("empPinState").className = "pin-state on";
+    } else {
+      $("empPinState").textContent = "PIN 미설정"; $("empPinState").className = "pin-state off";
+    }
   } else {
     $("empModalTitle").textContent = "사원 추가";
+    $("empNo").value = nextEmpNo();
     $("empName").value = "";
+    fillTeamSelect($("empTeam"), "");
     $("empRole").value = "";
-    $("empZone").value = "";
-    $("empVehicle").value = "";
-    $("empHireDate").value = "";
-    $("empAnnual").value = 15;
-    $("empPhone").value = "";
-    $("empMemo").value = "";
+    $("empStatus").value = "재직";
+    $("empZone").value = ""; $("empVehicle").value = ""; $("empHireDate").value = "";
+    $("empAnnual").value = 15; $("empPhone").value = ""; $("empMemo").value = "";
     $("empLeaveSummary").hidden = true;
+    $("empPinState").textContent = "저장 후 PIN 발급 가능";
   }
   renderEmpZoneQuick();
   $("empModal").classList.add("open");
-  setTimeout(() => { try { $("empName").focus(); } catch {} }, 60);
+  if (editingEmpId) { void loadEmpPrivateAndAssignments(editingEmpId); setTimeout(() => { try { $("empName").focus(); } catch (e) { /* ignore */ } }, 60); }
+  else setTimeout(() => { try { $("empName").focus(); } catch (e) { /* ignore */ } }, 60);
 }
 function closeEmpModal() {
   $("empModal").classList.remove("open");
   editingEmpId = null;
+  editingEmpAssignments = [];
 }
 async function saveEmpModal() {
+  if (!isAdmin()) { toast("관리자 권한이 필요합니다."); return; }
   const wasEdit = !!editingEmpId;
   const name = $("empName").value.trim();
   if (!name) { toast("사원 이름을 입력하세요"); $("empName").focus(); return; }
+  const empNo = $("empNo").value.trim() || null;
+  const teamVal = $("empTeam").value || null;
   const role = normalizeRole($("empRole").value);
+  const status = $("empStatus").value || "재직";
+  const zone = $("empZone").value.trim();
+  const vehicle = $("empVehicle").value.trim();
   const annualParsed = parseFloat($("empAnnual").value);
   const annual = Number.isFinite(annualParsed) && annualParsed >= 0 ? annualParsed : 15;
   const now = new Date().toISOString();
   const base = {
     name,
     phone: $("empPhone").value.trim(),
+    emp_no: empNo,
+    team_id: teamVal,
     job_role: role,
-    zone: $("empZone").value.trim(),
-    vehicle: $("empVehicle").value.trim(),
+    zone,
+    vehicle,
     hire_date: $("empHireDate").value || null,
     annual_leave_total: annual,
+    employment_status: status,
     memo: $("empMemo").value.trim(),
     updated_at: now
   };
-  $("empModalSave").disabled = true;
+  const priv = {
+    birth_date: $("privBirth").value || null,
+    resign_date: $("privResign").value || null,
+    emergency_contact: $("privEmerg").value.trim() || null,
+    emergency_relation: $("privRelation").value.trim() || null,
+    address: $("privAddress").value.trim() || null,
+    license_info: $("privLicense").value.trim() || null,
+    hr_note: $("privNote").value.trim() || null,
+    updated_at: now
+  };
+  const hasPriv = Object.keys(priv).some((k) => k !== "updated_at" && priv[k]);
+  const btn = $("empModalSave"); btn.disabled = true;
   try {
-    let error;
+    let empId = editingEmpId;
+    let prev = null, assignmentChanged = false;
     if (wasEdit) {
-      const prev = employees.find((x) => x.id === editingEmpId);
-      ({ error } = await sb.from("haesung_contacts").update(base).eq("id", editingEmpId));
-      if (!error && prev && prev.name !== name) {
+      prev = employees.find((x) => x.id === editingEmpId);
+      const { error } = await sb.from("haesung_contacts").update(base).eq("id", editingEmpId);
+      if (error) { toast("저장 실패: " + error.message); return; }
+      if (prev && prev.name !== name) {
         await sb.from("haesung_leaves").update({ employee_name: name }).eq("employee_id", editingEmpId);
         await sb.from("haesung_leaves").update({ substitute_name: name }).eq("substitute_id", editingEmpId);
       }
+      if (prev) {
+        assignmentChanged = (prev.team_id || null) !== teamVal || normalizeRole(prev.job_role) !== role ||
+          String(prev.zone || "") !== zone || String(prev.vehicle || "") !== vehicle;
+      }
     } else {
+      empId = "c_emp_" + Date.now();
       const maxSort = Math.max(0, ...employees.map((e) => Number(e.sort_order) || 0));
-      const row = { id: "c_emp_" + Date.now(), fav: false, sort_order: maxSort + 1, ...base };
-      ({ error } = await sb.from("haesung_contacts").insert(row));
+      const row = { id: empId, fav: false, sort_order: maxSort + 1, ...base };
+      const { error } = await sb.from("haesung_contacts").insert(row);
+      if (error) { toast("저장 실패: " + error.message); return; }
+      assignmentChanged = !!(teamVal || role || zone || vehicle);
     }
-    if (error) { toast("저장 실패: " + error.message); return; }
-    const editId = editingEmpId;
+    if (hasPriv) {
+      const { error: pErr } = await sb.from("haesung_employee_private").upsert({ employee_id: empId, ...priv }, { onConflict: "employee_id" });
+      if (pErr) toast("신상명세 저장 실패: " + pErr.message);
+    }
+    if (assignmentChanged && $("empAssignOpt").checked) {
+      const today = ymd(new Date());
+      if (wasEdit) {
+        const { error: cErr } = await sb.from("haesung_assignments").update({ is_current: false, end_date: today }).eq("employee_id", empId).eq("is_current", true);
+        if (cErr) toast("기존 배치 이력 종료 실패: " + cErr.message);
+      }
+      const { error: aErr } = await sb.from("haesung_assignments").insert({ employee_id: empId, team_id: teamVal, job_role: role, zone, vehicle, start_date: today, is_current: true, memo: wasEdit ? "변경" : "초기 배정" });
+      if (aErr) toast("배치 이력 저장 실패: " + aErr.message);
+    }
     closeEmpModal();
     await fetchAll();
     toast(wasEdit ? "사원 정보를 저장했습니다 ✓" : "사원을 추가했습니다 ✓");
@@ -1384,10 +2060,31 @@ async function saveEmpModal() {
     console.warn(err);
     toast("저장 중 오류가 발생했습니다");
   } finally {
-    $("empModalSave").disabled = false;
+    btn.disabled = false;
+  }
+}
+async function setEmpPinFromModal() {
+  if (!isAdmin() || !editingEmpId) return;
+  const pin = $("empPinInput").value.trim();
+  if (!/^\d{4,6}$/.test(pin)) { toast("PIN은 4~6자리 숫자여야 합니다"); return; }
+  const btn = $("empPinSetBtn"); btn.disabled = true;
+  try {
+    const { data, error } = await sb.rpc("haesung_admin_set_pin", { p_employee_id: editingEmpId, p_new_pin: pin });
+    if (error) { toast("PIN 설정 실패: " + error.message); return; }
+    if (data && data.ok === false) { toast(data.error || "PIN을 설정하지 못했습니다"); return; }
+    $("empPinInput").value = "";
+    await refreshAdminData();
+    const ps = pinStatus[editingEmpId];
+    $("empPinState").textContent = "PIN 설정됨 (" + fmtDateTime(ps && ps.pin_set_at) + ")";
+    $("empPinState").className = "pin-state on";
+    await fetchAll();
+    toast("PIN을 발급/재설정했습니다 ✓");
+  } finally {
+    btn.disabled = false;
   }
 }
 async function softDeleteEmployee(id) {
+  if (!isAdmin()) { promptAuth("admin", "사원 삭제는 관리자 로그인이 필요합니다."); return; }
   const e = employees.find((x) => x.id === id);
   if (!e) return;
   if (!confirm(`사원 "${shortName(e.name)}"을(를) 휴지통으로 이동할까요?\n🗑️ 휴지통 탭에서 복구할 수 있습니다.`)) return;
@@ -1398,14 +2095,16 @@ async function softDeleteEmployee(id) {
   }
 }
 async function restoreEmployee(id) {
+  if (!isAdmin()) { promptAuth("admin", "휴지통 복구는 관리자 로그인이 필요합니다."); return; }
   if (await runUpdate("haesung_contacts", { deleted_at: null, updated_at: new Date().toISOString() }, id)) {
     await fetchAll();
     toast("사원을 복구했습니다");
   }
 }
 async function purgeEmployee(id) {
+  if (!isAdmin()) { promptAuth("admin", "영구 삭제는 관리자 로그인이 필요합니다."); return; }
   const e = employees.find((x) => x.id === id);
-  if (!confirm(`사원 "${e ? shortName(e.name) : ""}"을(를) DB에서 영구 삭제할까요?\n이 사원의 휴가 기록은 남지만 연결이 해제됩니다.`)) return;
+  if (!confirm(`사원 "${e ? shortName(e.name) : ""}"을(를) DB에서 영구 삭제할까요?\n이 사원의 휴가 기록은 남지만 연결이 해제되고, PIN·신상명세·배치 이력도 함께 삭제됩니다.`)) return;
   const { error } = await sb.from("haesung_contacts").delete().eq("id", id);
   if (error) { toast("영구 삭제 실패: " + error.message); return; }
   await fetchAll();
@@ -1413,12 +2112,13 @@ async function purgeEmployee(id) {
 }
 function exportEmployeesCsv() {
   const list = activeEmployees().slice().sort((a, b) => (Number(a.sort_order) || 0) - (Number(b.sort_order) || 0));
-  const rows = [["ID", "이름", "직무", "구역", "차량", "입사일", "총연차", "사용연차", "대기연차", "잔여연차", "연락처", "즐겨찾기", "메모"]];
+  const rows = [["ID", "사번", "이름", "팀", "역할", "재직상태", "구역", "차량", "입사일", "총연차", "사용연차", "대기연차", "잔여연차", "연락처", "즐겨찾기", "메모"]];
   list.forEach((e) => {
     const st = leaveStatsFor(e.id);
     const total = Number(e.annual_leave_total != null ? e.annual_leave_total : 15);
+    const tm = teamOfEmp(e);
     rows.push([
-      e.id, e.name, normalizeRole(e.job_role), e.zone || "", e.vehicle || "", e.hire_date || "",
+      e.id, e.emp_no || "", e.name, tm ? tm.name : "", normalizeRole(e.job_role), empStatus(e), e.zone || "", e.vehicle || "", e.hire_date || "",
       fmtNum(total), fmtNum(st.used), fmtNum(st.pending), fmtNum(total - st.used),
       e.phone || "", e.fav ? "Y" : "", e.memo || ""
     ]);
@@ -1427,6 +2127,7 @@ function exportEmployeesCsv() {
   toast("사원명부 CSV를 내보냈습니다");
 }
 async function importEmployeesCsv(file) {
+  if (!isAdmin()) { promptAuth("admin", "CSV 일괄 반영은 관리자 로그인이 필요합니다."); return; }
   try {
     const text = await file.text();
     const rows = csvParse(text);
@@ -1434,8 +2135,11 @@ async function importEmployeesCsv(file) {
     const head = rows[0].map((h) => String(h || "").trim().toLowerCase());
     const findCol = (...names) => head.findIndex((h) => names.includes(h));
     const iId = findCol("id", "코드");
+    const iNo = findCol("사번", "emp_no", "empno");
     const iName = findCol("이름", "name", "성명");
-    const iRole = findCol("직무", "job_role", "jobrole", "역할");
+    const iTeam = findCol("팀", "team", "팀명");
+    const iRole = findCol("역할", "직무", "job_role", "jobrole");
+    const iStatus = findCol("재직상태", "employment_status", "상태");
     const iZone = findCol("구역", "zone", "담당구역", "담당 구역");
     const iVehicle = findCol("차량", "vehicle", "담당차량", "담당 차량");
     const iHire = findCol("입사일", "hire_date", "hiredate");
@@ -1446,7 +2150,9 @@ async function importEmployeesCsv(file) {
 
     const all = employees.slice();
     const byId = new Map(all.map((e) => [e.id, e]));
+    const byNo = new Map(all.filter((e) => e.emp_no).map((e) => [String(e.emp_no).toUpperCase(), e]));
     const byPhone = new Map(all.filter((e) => e.phone).map((e) => [String(e.phone).replace(/[^0-9]/g, ""), e]));
+    const findByTeamName = (v) => { const s = String(v || "").trim(); if (!s) return null; const t = teams.find((t) => t.name === s || t.code === s); return t ? t.id : null; };
     const parseDate = (v) => {
       const s = String(v || "").trim();
       if (!s) return null;
@@ -1464,14 +2170,18 @@ async function importEmployeesCsv(file) {
       const name = String(row[iName] || "").trim();
       const phoneRaw = iPhone >= 0 ? String(row[iPhone] || "").trim() : "";
       const idRaw = iId >= 0 ? String(row[iId] || "").trim() : "";
+      const noRaw = iNo >= 0 ? String(row[iNo] || "").trim() : "";
       if (!name && !phoneRaw) continue;
       const digits = phoneRaw.replace(/[^0-9]/g, "");
-      let e = (idRaw && byId.get(idRaw)) || (digits ? byPhone.get(digits) : null) || null;
+      let e = (idRaw && byId.get(idRaw)) || (noRaw && byNo.get(noRaw.toUpperCase())) || (digits ? byPhone.get(digits) : null) || null;
       if (e) {
         let dirty = false;
         if (name && name !== e.name) { e.name = name; dirty = true; }
         if (phoneRaw && phoneRaw !== e.phone) { e.phone = phoneRaw; dirty = true; }
+        if (iNo >= 0) { const n = noRaw || null; if (n !== (e.emp_no || null)) { e.emp_no = n; dirty = true; } }
+        if (iTeam >= 0) { const tid = findByTeamName(row[iTeam]); if (tid !== (e.team_id || null)) { e.team_id = tid; dirty = true; } }
         if (iRole >= 0) { const rr = normalizeRole(row[iRole]); if (rr !== normalizeRole(e.job_role)) { e.job_role = rr; dirty = true; } }
+        if (iStatus >= 0) { const sv = String(row[iStatus] || "").trim(); if (EMP_STATUSES.includes(sv) && sv !== empStatus(e)) { e.employment_status = sv; dirty = true; } }
         if (iZone >= 0) { const z = String(row[iZone] || "").trim(); if (z !== (e.zone || "")) { e.zone = z; dirty = true; } }
         if (iVehicle >= 0) { const v = String(row[iVehicle] || "").trim(); if (v !== (e.vehicle || "")) { e.vehicle = v; dirty = true; } }
         if (iHire >= 0) { const h = parseDate(row[iHire]); if (h !== (e.hire_date || null)) { e.hire_date = h; dirty = true; } }
@@ -1482,11 +2192,15 @@ async function importEmployeesCsv(file) {
         if (!name) continue;
         const id = idRaw || (digits ? "c_" + digits : "c_emp_" + Date.now() + "_" + r);
         const annual = iAnnual >= 0 ? parseFloat(row[iAnnual]) : 15;
+        const sv = iStatus >= 0 ? String(row[iStatus] || "").trim() : "";
         e = {
           id, name, phone: phoneRaw, fav: false,
           memo: iMemo >= 0 ? String(row[iMemo] || "").trim() : "",
           sort_order: ++maxSort,
+          emp_no: noRaw || null,
+          team_id: iTeam >= 0 ? findByTeamName(row[iTeam]) : null,
           job_role: iRole >= 0 ? normalizeRole(row[iRole]) : "",
+          employment_status: EMP_STATUSES.includes(sv) ? sv : "재직",
           zone: iZone >= 0 ? String(row[iZone] || "").trim() : "",
           vehicle: iVehicle >= 0 ? String(row[iVehicle] || "").trim() : "",
           hire_date: iHire >= 0 ? parseDate(row[iHire]) : null,
@@ -1534,8 +2248,8 @@ function renderTrash() {
       <div class="li-row2">${period}${l.reason ? " · " + escapeHtml(l.reason) : ""}</div>
       <div class="li-meta">삭제 ${fmtDateTime(l.deleted_at)}</div>
       <div class="li-actions">
-        <button type="button" class="mini-btn ok" data-lrestore="${escapeHtml(l.id)}">↩ 복구</button>
-        <button type="button" class="mini-btn danger" data-lpurge="${escapeHtml(l.id)}">영구 삭제</button>
+        <button type="button" class="mini-btn ok" data-lrestore="${escapeHtml(l.id)}">${isAdmin() ? "↩ 복구" : "🔒 ↩ 복구"}</button>
+        <button type="button" class="mini-btn danger" data-lpurge="${escapeHtml(l.id)}">${isAdmin() ? "영구 삭제" : "🔒 영구 삭제"}</button>
       </div>
     </div>`;
   }).join("") : `<div class="empty-note">삭제된 휴가가 없습니다.</div>`;
@@ -1548,16 +2262,16 @@ function renderTrash() {
           <span class="emp-name">${escapeHtml(shortName(e.name))}</span>
           ${e.phone ? `<span class="emp-phone" style="color:var(--muted)">${escapeHtml(e.phone)}</span>` : ""}
         </div>
-        <div class="emp-meta">삭제 ${fmtDateTime(e.deleted_at)}</div>
+        <div class="emp-meta">${escapeHtml(e.emp_no || "")} · 삭제 ${fmtDateTime(e.deleted_at)}</div>
       </div>
       <div class="emp-actions">
-        <button type="button" class="mini-btn ok" data-erestore="${escapeHtml(e.id)}">↩ 복구</button>
-        <button type="button" class="mini-btn danger" data-epurge="${escapeHtml(e.id)}">영구 삭제</button>
+        <button type="button" class="mini-btn ok" data-erestore="${escapeHtml(e.id)}">${isAdmin() ? "↩ 복구" : "🔒 ↩ 복구"}</button>
+        <button type="button" class="mini-btn danger" data-epurge="${escapeHtml(e.id)}">${isAdmin() ? "영구 삭제" : "🔒 영구 삭제"}</button>
       </div>
     </div>`).join("") : `<div class="empty-note">삭제된 사원이 없습니다.</div>`;
 }
 
-// ===== 이벤트 위임 (확정/반려/수정/삭제/복구/영구삭제) =====
+// ===== 이벤트 위임 =====
 document.addEventListener("click", (e) => {
   const el = e.target.closest("[data-lapprove],[data-lreject],[data-ledit],[data-ldel],[data-lrestore],[data-lpurge],[data-eedit],[data-edel],[data-erestore],[data-epurge]");
   if (!el) return;
@@ -1575,6 +2289,23 @@ document.addEventListener("click", (e) => {
 
 // ===== 초기화 =====
 function init() {
+  // 로그인 UI
+  $("authStaffBtn").addEventListener("click", () => openAuthModal("staff", ""));
+  $("authAdminBtn").addEventListener("click", () => openAuthModal("admin", ""));
+  $("authPinBtn").addEventListener("click", openPinModal);
+  $("authLogoutBtn").addEventListener("click", () => { void logoutAuth(); });
+  $("authModalClose").addEventListener("click", closeAuthModal);
+  $("authModal").addEventListener("click", (e) => { if (e.target === $("authModal")) closeAuthModal(); });
+  $("authModeSeg").addEventListener("click", (e) => { const b = e.target.closest("button[data-mode]"); if (b) setAuthMode(b.dataset.mode); });
+  $("authStaffSubmit").addEventListener("click", () => { void submitStaffLogin(); });
+  $("authAdminSubmit").addEventListener("click", () => { void submitAdminLogin(); });
+  $("authPin").addEventListener("keydown", (e) => { if (e.key === "Enter") void submitStaffLogin(); });
+  $("authPw").addEventListener("keydown", (e) => { if (e.key === "Enter") void submitAdminLogin(); });
+  $("pinModalClose").addEventListener("click", closePinModal);
+  $("pinModalCancel").addEventListener("click", closePinModal);
+  $("pinModal").addEventListener("click", (e) => { if (e.target === $("pinModal")) closePinModal(); });
+  $("pinModalSave").addEventListener("click", () => { void savePinChange(); });
+
   // 탭
   document.querySelectorAll("#mainTabs .tab").forEach((btn) => {
     btn.addEventListener("click", () => switchTab(btn.dataset.tab));
@@ -1605,7 +2336,7 @@ function init() {
     selectedDate = cell.dataset.date;
     renderCalendar();
     renderDayPanel();
-    setTimeout(() => { try { $("dayPanel").scrollIntoView({ behavior: "smooth", block: "start" }); } catch {} }, 40);
+    setTimeout(() => { try { $("dayPanel").scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e2) { /* ignore */ } }, 40);
   });
   $("dayAddBtn").addEventListener("click", () => openLeaveModal({ date: selectedDate }));
 
@@ -1629,6 +2360,9 @@ function init() {
     const f = e.target.files && e.target.files[0];
     if (f) void importEmployeesCsv(f);
     else e.target.value = "";
+  });
+  $("importEmpLabel").addEventListener("click", (e) => {
+    if (!isAdmin()) { e.preventDefault(); promptAuth("admin", "CSV 일괄 반영은 관리자 로그인이 필요합니다."); }
   });
   $("rosterSearchInput").addEventListener("input", (e) => { rosterSearch = e.target.value; renderRoster(); });
   $("rosterZoneFilter").addEventListener("change", (e) => { rosterZoneFilter = e.target.value; renderRoster(); });
@@ -1674,12 +2408,13 @@ function init() {
     renderEmpZoneQuick();
   });
   $("empZone").addEventListener("input", renderEmpZoneQuick);
+  $("empPinSetBtn").addEventListener("click", () => { void setEmpPinFromModal(); });
 
   switchTab("calendar");
   renderAll();
   startRealtime();
   fetchBaseHints();
-  fetchAll();
+  void initAuth().then(() => fetchAll());
 }
 init();
 </script>
